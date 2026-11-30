@@ -9,6 +9,11 @@
     const bars = [...root.querySelectorAll('[data-proc-bar] i')];
     const counter = root.querySelector('[data-proc-current]');
     let i = 0, t0 = 0, raf = 0, visible = false, paused = false, elapsed = 0;
+    // Las fotos ocultas (recortadas) no se cargan solas con lazy: se precargan al acercarse la sección,
+    // para que el barrido nunca muestre el fondo azul mientras llega la imagen
+    const preload = () => bgs.forEach((b) => { const im = b.querySelector('img'); if (!im) return; im.loading = 'eager'; im.decode?.().catch(() => {}); });
+    const pio = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { preload(); pio.disconnect(); } }, { rootMargin: '600px 0px' });
+    pio.observe(root);
 
     const paint = (p) => bars.forEach((b, j) => b.style.setProperty('--p', j < i ? 1 : j === i ? p : 0));
     const go = (next) => {

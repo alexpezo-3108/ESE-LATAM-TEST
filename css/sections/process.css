@@ -100,8 +100,6 @@
   .proc__count { font-size: var(--fs-md); }
   .proc__bottom { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs) 0; }
   .proc__title { grid-column: 1; grid-row: 1; font-size: clamp(2rem, 1.2rem + 3vw, 2.5rem); line-height: 1.05; }
-  .proc__line--bold > span { font-weight: var(--fw-extralight); }
-  .proc__slide:first-child .proc__line--bold > span { font-weight: var(--fw-semibold); }
   .proc__text { grid-column: 1; grid-row: 2; font-size: var(--fs-md); }
   .proc__controls { grid-column: 1; grid-row: 3; margin-top: var(--space-lg); }
   .proc[data-tone] .proc__btn--next::before { opacity: 0; }
