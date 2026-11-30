@@ -84,6 +84,13 @@
       ));
     }
     if (scroll) list.scrollTo({ top: item.offsetTop - list.offsetTop, behavior: reduced ? 'auto' : 'smooth' });
+    // Si el país abierto queda cortado abajo (p. ej. Uruguay, el último), la lista baja lo justo para mostrarlo entero
+    else if (list.scrollHeight > list.clientHeight + 2) {
+      setTimeout(() => {
+        const over = (item.offsetTop - list.offsetTop + item.offsetHeight) - (list.scrollTop + list.clientHeight);
+        if (over > 0) list.scrollTo({ top: Math.min(list.scrollTop + over, item.offsetTop - list.offsetTop), behavior: reduced ? 'auto' : 'smooth' });
+      }, 60);
+    }
     const p = points.find((x) => x.item === item);
     if (focus && globe && p) globe.focus(p.lat, p.lon);
   }
@@ -125,8 +132,15 @@
 
 /* Desvanecido superior de la lista de países solo cuando hay scroll */
 document.querySelectorAll('.s-dist__list').forEach((list) => {
-  const sync = () => list.style.setProperty('--fade-top', list.scrollTop > 4 ? '3rem' : '0rem');
+  // Desvanecido inferior: se apaga suave al llegar al final (el último país se ve nítido)
+  const sync = () => {
+    list.style.setProperty('--fade-top', list.scrollTop > 4 ? '3rem' : '0rem');
+    const left = list.scrollHeight - list.clientHeight - list.scrollTop;
+    list.style.setProperty('--fade-bottom', (Math.max(0, Math.min(1, left / 64)) * 4).toFixed(2) + 'rem');
+  };
   list.addEventListener('scroll', sync, { passive: true });
+  new ResizeObserver(sync).observe(list);
+  new MutationObserver(() => requestAnimationFrame(sync)).observe(list, { subtree: true, attributes: true, attributeFilter: ['class'] });
   sync();
 });
 
