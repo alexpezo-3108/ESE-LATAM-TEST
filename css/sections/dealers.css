@@ -173,3 +173,8 @@
   .dealers-pager__bar > span { position: absolute; inset: 0 auto 0 0; background: var(--color-navy-500); transition: width 0.3s var(--ease-out); }
   .dealers-map__hint--touch::after { content: " Desliza las tarjetas para recorrerlos."; }
 }
+
+/* Desktop: con la tarjeta del país abierta, el tooltip fijo del punto sobra; solo aparece al pasar el cursor por un punto */
+@media (min-width: 64em) {
+  .dealers-map:has(.dealers-pop:not([hidden])) .globe-marker.is-label:not(:hover):not(:focus-visible) .tooltip { visibility: hidden; opacity: 0; }
+}

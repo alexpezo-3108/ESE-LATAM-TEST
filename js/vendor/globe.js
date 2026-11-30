@@ -126,6 +126,9 @@
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerup', onUp);
     el.addEventListener('pointercancel', onUp);
+    el.addEventListener('lostpointercapture', onUp);   // iOS: si el navegador toma el gesto (scroll), soltar el arrastre igual
+    window.addEventListener('pointerup', onUp);
+    if (matchMedia('(pointer: coarse)').matches) el.style.touchAction = 'pan-y';   // vertical = scroll de la página; horizontal = girar
 
     // Bucle: solo dibuja si hay movimiento y el planeta está visible
     let visible = true, raf = 0, first = true, dead = false;
@@ -171,7 +174,7 @@
 
     return {
       /** Gira suavemente hasta centrar una coordenada */
-      focus(lat, lon) { S.vel = 0; S.targetY = clamp(lonToRot(lon)); S.targetTilt = lat * D2R * 0.85; },
+      focus(lat, lon) { drag = false; S.vel = 0; S.targetY = clamp(lonToRot(lon)); S.targetTilt = lat * D2R * 0.85; visible = true; loop(); },
       /** Cambia el giro automático */
       setAutoRotate(on) { o.autoRotate = !!on; },
       /** Acceso a Three.js para extender (marcadores, etc.) */
