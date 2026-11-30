@@ -126,6 +126,10 @@
 .tooltip--light { background: var(--color-bg); color: var(--color-navy-500); }
 .tooltip--light::after { border-top-color: var(--color-bg); }
 .globe-marker .tooltip { bottom: calc(100% + var(--space-2xs)); }
+/* El marcador con tooltip visible queda por encima del resto de puntos del globo */
+.globe-marker { z-index: 1; }
+.globe-marker.is-label, .globe-marker.is-active { z-index: 5; }
+.globe-marker:hover, .globe-marker:focus-visible { z-index: 10; }
 .globe-marker:hover .tooltip,
 .globe-marker:focus-visible .tooltip,
 .globe-marker.is-label .tooltip {
