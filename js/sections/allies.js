@@ -16,4 +16,10 @@
       io.observe(m);
     }
   });
+  // Táctil: tocar la franja alterna pausa / reanuda
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.s-allies__rows').forEach((rows) => {
+      rows.addEventListener('click', (e) => { if (e.target.closest('a')) return; rows.classList.toggle('is-paused'); });
+    });
+  }
 })();

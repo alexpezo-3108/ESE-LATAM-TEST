@@ -53,7 +53,9 @@
 .marquee--reverse .marquee__track { animation-direction: reverse; }
 /* Segunda fila desfasada media celda, como en el diseño */
 .marquee--reverse { margin-left: calc(var(--ally-w) * -0.5); }
-.s-allies__rows:hover .marquee__track { animation-play-state: paused; }
+/* Pausa: con el mouse al pasar por encima; en táctil, un toque pausa y otro reanuda (lo maneja allies.js) */
+@media (hover: hover) and (pointer: fine) { .s-allies__rows:hover .marquee__track { animation-play-state: paused; } }
+.s-allies__rows.is-paused .marquee__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 .ally {
