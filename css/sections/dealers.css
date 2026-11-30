@@ -105,7 +105,9 @@
 .dealers-sheet__opt[aria-checked="true"] .dealers-sheet__radio { border-color: var(--color-navy-500); box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 10px var(--color-navy-500); }
 .dealers-sheet__count { margin-left: auto; font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--color-grey-600); }
 .dealers-sheet__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-top: var(--space-md); }
-.dealers-sheet__foot .dealers-bar__reset { margin: 0; }
+.dealers-sheet__foot .dealers-bar__reset { flex: none; margin: 0; }
+/* El botón de aplicar toma el ancho libre y nunca se corta */
+.dealers-sheet__foot [data-dsheet-apply] { flex: 1 1 auto; min-width: 0; width: auto; max-width: none; padding-inline: var(--space-lg); white-space: nowrap; }
 
 @media (max-width: 63.99em) {
   .dealers-layout { grid-template-columns: minmax(0, 1fr); }
@@ -140,3 +142,34 @@
 /* Card destacada al llegar desde el buscador */
 .dealer-card { transition: box-shadow 0.4s var(--ease-out); }
 .dealer-card.is-found { box-shadow: 0 0 0 2px var(--color-blue-500), 0 0.75rem 2rem -0.75rem rgb(0 159 223 / 0.45); }
+
+
+/* ---------- Mobile: mapa + carrusel de tarjetas compactas (sin scroll vertical para ubicar) ---------- */
+.dealer-card__quick, .dealers-pager { display: none; }
+@media (max-width: 47.99em) {
+  .dealers-pop--static, .dealers-pop--static[hidden] { display: none; }
+  .dealers-map { aspect-ratio: 350 / 270; }
+  .dealers-map__globe, .dealers-map__markers { left: 2%; top: 2%; width: 130%; }
+  .dealers-list { display: flex; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(var(--space-gutter) * -1); padding-inline: var(--space-gutter); scroll-padding-inline: var(--space-gutter); }
+  .dealers-list::-webkit-scrollbar { display: none; }
+  .dealers-list > li { flex: 0 0 86%; scroll-snap-align: start; }
+  .dealers-list > li:only-child { flex-basis: 100%; }
+  .dealer-card { height: 100%; gap: var(--space-md); align-content: start; }
+  .dealer-card__head { padding-bottom: var(--space-md); }
+  .dealer-card__logo { width: 3.25rem; height: 3.25rem; }
+  .dealer-card__info, .dealer-card__actions { display: none; }
+  .dealer-card__quick { display: grid; gap: var(--space-md); }
+  .dealer-card__meta { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); color: var(--color-text-muted); }
+  .dealer-card__quick-actions { display: flex; align-items: center; gap: var(--space-xs); }
+  .dealer-card__quick-actions .btn { margin-right: auto; }
+  .dealer-card__qbtn { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff; color: var(--color-navy-500); font-size: 1.125rem; }
+  .dealer-card__qbtn:hover { color: var(--color-navy-500); }
+  .dealers-pager { display: flex; align-items: center; gap: var(--space-md); margin-top: var(--space-md); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+  .dealers-pager__mid { display: grid; flex: 1; gap: var(--space-xs); justify-items: center; }
+  .dealers-pager__mid .dealers-pager__bar { width: 100%; }
+  .dealers-pager .icon-btn:disabled { opacity: 0.35; pointer-events: none; }
+  .dealers-pager[hidden] { display: none; }
+  .dealers-pager__bar { position: relative; height: 2px; border-radius: 2px; background: var(--color-grey-100); overflow: hidden; }
+  .dealers-pager__bar > span { position: absolute; inset: 0 auto 0 0; background: var(--color-navy-500); transition: width 0.3s var(--ease-out); }
+  .dealers-map__hint--touch::after { content: " Desliza las tarjetas para recorrerlos."; }
+}

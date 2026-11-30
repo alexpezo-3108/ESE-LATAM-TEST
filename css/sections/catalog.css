@@ -370,3 +370,10 @@
   .s-cat__name { display: grid; align-content: start; min-height: 2em; }
 }
 
+
+/* Aves al fondo, detrás del skyline (js/sections/cat-birds.js) */
+.s-cat__birds { bottom: calc(var(--cat-h) * 0.08); width: 100vw; height: calc(var(--cat-h) * 0.95); overflow: hidden; }
+.s-cat__flock { position: absolute; left: 0; top: 0; width: clamp(3.25rem, 3vw, 4.25rem); aspect-ratio: 1; opacity: 0; will-change: transform, opacity; }
+.s-cat__flock svg { display: block; width: 100% !important; height: 100% !important; }
+.s-cat__flock path { fill: #6D8DB8; }
+@media (max-width: 47.99em) { .s-cat__flock { width: 2.75rem; } }

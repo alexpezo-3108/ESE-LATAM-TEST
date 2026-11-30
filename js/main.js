@@ -219,11 +219,19 @@
       <i class="search-item__arrow ph-light ph-arrow-up-right" aria-hidden="true"></i>
     </a></li>`;
 
+  /* Estado "buscando": spinner en el campo + fila «Buscando…» si aún no hay resultados en pantalla */
+  const LOADING = '<div class="search__loading" role="status"><span class="search__spinner" aria-hidden="true"></span>Buscando…</div>';
+  const setLoading = (on) => {
+    search.classList.toggle('is-searching', on);
+    if (on && !results.querySelector('.search-item, .search__loading')) results.innerHTML = LOADING;
+  };
   const render = async () => {
     const q = input.value.trim();
-    if (q.length < 2) { results.innerHTML = idleTpl ? idleTpl.innerHTML : ''; return; }
+    if (q.length < 2) { setLoading(false); results.innerHTML = idleTpl ? idleTpl.innerHTML : ''; return; }
+    setLoading(true);
     const found = await query(q);
     if (q !== input.value.trim()) return;
+    setLoading(false);
 
     if (!found.length) {
       results.innerHTML = emptyTpl.innerHTML.replace('{q}', esc(q));
@@ -246,7 +254,11 @@
   };
 
   let debounce;
-  input?.addEventListener('input', () => { clearTimeout(debounce); debounce = setTimeout(render, 120); });
+  input?.addEventListener('input', () => {
+    clearTimeout(debounce);
+    if (input.value.trim().length >= 2) setLoading(true);   // feedback inmediato mientras escribe
+    debounce = setTimeout(render, 120);
+  });
 
   /* Navegación con flechas entre resultados */
   input?.addEventListener('keydown', (e) => {

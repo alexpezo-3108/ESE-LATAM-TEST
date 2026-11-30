@@ -73,6 +73,7 @@
 .btn__icon i { font-size: var(--size-icon); line-height: 1; }
 .btn:hover .btn__icon { transform: translateX(3px); }
 .btn:hover .btn__icon--start { transform: translateX(-3px); }
+.btn--whatsapp:hover .btn__icon { transform: none; }   /* WhatsApp: solo el relleno del hover, el ícono queda quieto */
 
 /* Ícono en caja (p. ej. "Contacto") */
 .btn:has(.btn__icon--boxed:not(.btn__icon--start)) { padding-inline-end: var(--space-3xs); }
@@ -888,6 +889,7 @@
 .social-btn--in { background: #0A66C2; }
 .social-btn--ig { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
 .social-btn--fb { background: #1877F2; }
+.social-btn--yt { background: #FF0000; }
 .social-btn--link { background: var(--color-grey-100); color: var(--color-text); }
 .social-btn--link:hover { color: var(--color-text); }
 
@@ -1584,3 +1586,16 @@
   .btn--bar-mobile .btn__icon--boxed i { font-size: 1rem; }
   .btn.btn--bar-mobile, .btn.btn--bar-mobile:has(.btn__icon--boxed:not(.btn__icon--start)) { padding-inline: var(--space-xl) 0.6875rem; }
 }
+
+
+/* WhatsApp: ícono propio (assets/img/icons/whatsapp.svg) en lugar del de Phosphor, en todo el sitio */
+i.ph-whatsapp-logo::before { content: "" !important; display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; background-color: currentColor;
+  -webkit-mask: url("../assets/img/icons/whatsapp.svg") center / contain no-repeat; mask: url("../assets/img/icons/whatsapp.svg") center / contain no-repeat; }
+
+/* Buscador: estado "buscando" */
+.search__loading { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: var(--space-xl) var(--space-md); font-size: var(--fs-sm); color: var(--color-text-muted); }
+.search__spinner { width: 1.125rem; height: 1.125rem; border-radius: 50%; border: 2px solid var(--color-grey-100); border-top-color: var(--color-blue-500); animation: search-spin 0.7s linear infinite; }
+/* La lupa gira solo si ya hay resultados visibles (si no, se ve el spinner «Buscando…» de la lista) */
+.search.is-searching:not(:has(.search__loading)) .search__icon::before { content: "" !important; display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; border: 2px solid currentColor; border-top-color: transparent; vertical-align: -0.1em; animation: search-spin 0.7s linear infinite; }
+@keyframes search-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .search__spinner { animation-duration: 1.6s; } }

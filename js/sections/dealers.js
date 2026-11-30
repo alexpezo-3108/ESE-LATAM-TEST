@@ -46,6 +46,15 @@
       ${info('envelope-simple', 'Correo', `<a href="mailto:${d.email}">${esc(d.email)}</a>`)}
       ${info('globe', 'Sitio web', d.web ? `<a href="${d.web}" target="_blank" rel="noopener" title="${esc(host(d.web))}">${esc(host(d.web))}</a>` : '—')}
     </div>
+    <div class="dealer-card__quick">
+      <p class="dealer-card__meta">${[d.rep, d.email].filter(Boolean).map(esc).join(' · ')}</p>
+      <div class="dealer-card__quick-actions">
+        ${d.wa ? `<a class="btn btn--whatsapp btn--sm" href="https://wa.me/${d.wa}" target="_blank" rel="noopener"><span class="btn__icon btn__icon--start"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i></span>WhatsApp</a>` : ''}
+        ${d.phone ? `<a class="dealer-card__qbtn" href="tel:${d.phone.replace(/\s/g, '')}" aria-label="Llamar a ${esc(d.name)}"><i class="ph ph-phone" aria-hidden="true"></i></a>` : ''}
+        ${d.email ? `<a class="dealer-card__qbtn" href="mailto:${d.email}" aria-label="Escribir a ${esc(d.name)}"><i class="ph ph-envelope-simple" aria-hidden="true"></i></a>` : ''}
+        ${d.web ? `<a class="dealer-card__qbtn" href="${d.web}" target="_blank" rel="noopener" aria-label="Sitio web de ${esc(d.name)}"><i class="ph ph-globe" aria-hidden="true"></i></a>` : ''}
+      </div>
+    </div>
     ${d.web || d.wa ? `<div class="dealer-card__actions">
       ${d.web ? `<a class="btn btn--ghost btn--sm" href="${d.web}" target="_blank" rel="noopener">Visitar web</a>` : ''}
       ${d.wa ? `<a class="btn btn--whatsapp btn--sm" href="https://wa.me/${d.wa}" target="_blank" rel="noopener"><span class="btn__icon btn__icon--start"><i class="ph-light ph-whatsapp-logo" aria-hidden="true"></i></span>WhatsApp</a>` : ''}
@@ -77,7 +86,41 @@
     note.textContent = state.country ? 'Mostrando los distribuidores de ' + state.country + '. Quita el filtro o elige otro país en el globo para ver más.' : '';
     syncDD();
     syncGlobe();
+    syncPager(true);
   };
+  /* ---------- Carrusel (mobile): una tarjeta a la vista; al deslizar, el globo sigue al distribuidor ---------- */
+  const pager = document.createElement('div'); pager.className = 'dealers-pager'; pager.setAttribute('aria-live', 'polite'); pager.dataset.dpager = '';
+  pager.innerHTML = '<button class="icon-btn icon-btn--lg icon-btn--navy icon-btn--prev" type="button" aria-label="Distribuidor anterior" data-dprev><i class="ph-bold ph-arrow-left" aria-hidden="true"></i></button>'
+    + '<div class="dealers-pager__mid"><span class="dealers-pager__n"></span><span class="dealers-pager__bar"><span></span></span></div>'
+    + '<button class="icon-btn icon-btn--lg icon-btn--navy" type="button" aria-label="Distribuidor siguiente" data-dnext><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>';
+  list.after(pager);
+  const pNum = pager.querySelector('.dealers-pager__n'), pFill = pager.querySelector('.dealers-pager__bar > span');
+  const pPrev = pager.querySelector('[data-dprev]'), pNext = pager.querySelector('[data-dnext]');
+  let pIdx = -1, pRaf = 0;
+  const goCard = (dir) => {
+    const cs = cards(); const i = Math.max(0, Math.min(cs.length - 1, (pIdx < 0 ? 0 : pIdx) + dir));
+    const li = cs[i] && cs[i].parentElement; if (!li) return;
+    list.scrollTo({ left: li.offsetLeft - list.offsetLeft - parseFloat(getComputedStyle(list).paddingLeft || 0), behavior: reduced ? 'auto' : 'smooth' });
+  };
+  pPrev.addEventListener('click', () => goCard(-1));
+  pNext.addEventListener('click', () => goCard(1));
+  const cards = () => $$('.dealer-card', list);
+  function syncPager(reset) {
+    if (!mobile.matches) { pager.hidden = true; return; }
+    const cs = cards(); pager.hidden = cs.length < 2;
+    if (reset) { list.scrollLeft = 0; pIdx = -1; }
+    const w = list.firstElementChild ? list.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0) : 1;
+    const i = Math.max(0, Math.min(cs.length - 1, Math.round(list.scrollLeft / w)));
+    pNum.textContent = (cs.length ? i + 1 : 0) + ' / ' + cs.length;
+    pFill.style.width = (cs.length ? ((i + 1) / cs.length) * 100 : 0) + '%';
+    pPrev.disabled = i <= 0; pNext.disabled = i >= cs.length - 1;
+    if (i === pIdx || !cs[i]) return;
+    pIdx = i;
+    const d = ITEMS.find((x) => x.id === +cs[i].dataset.id);
+    if (d && state.hover !== d) { state.hover = d; syncGlobe(); }
+  }
+  list.addEventListener('scroll', () => { cancelAnimationFrame(pRaf); pRaf = requestAnimationFrame(() => syncPager(false)); }, { passive: true });
+  mobile.addEventListener?.('change', () => { if (!mobile.matches) { state.hover = null; syncGlobe(); } syncPager(true); });
   // Al filtrar (globo, país, sector) la lista se acorta: si estábamos más abajo, volvemos al inicio de resultados
   // ANTES de renderizar, para que el navegador no recorte el scroll y deje la página en el footer.
   const layoutEl = document.querySelector('.dealers-layout') || list;
@@ -231,6 +274,7 @@
     syncDD();
     const go = () => {
       const el = list.querySelector('.dealer-card[data-id="' + qd.id + '"]'); if (!el) return;
+      if (mobile.matches) list.scrollTo({ left: el.parentElement.offsetLeft - list.offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
       const y = el.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
       if (window.lenis) window.lenis.scrollTo(y, { immediate: reduced }); else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
       el.classList.add('is-found'); setTimeout(() => el.classList.remove('is-found'), 2200);

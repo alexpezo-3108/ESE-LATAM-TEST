@@ -93,4 +93,12 @@
   .cert-modal__intro { grid-column: 1 / -1; }
   .cert-modal__close { grid-column: 2; grid-row: 1; }
   .cert-modal__step { width: auto; }
+  /* Hoja mobile: el popup no se desplaza entero; cabecera y navegación fijas, solo el texto hace scroll */
+  .cert-modal { overflow: hidden; }
+  .cert-modal__panel { grid-template-rows: auto minmax(0, 1fr) auto; gap: 0; padding: var(--space-lg) var(--space-gutter) calc(var(--space-lg) + env(safe-area-inset-bottom, 0px)); }
+  .cert-modal__head { gap: var(--space-md); padding-bottom: var(--space-md); }
+  .cert-modal__logo { width: 4.5rem; }
+  .cert-modal__title { font-size: 1.625rem; }
+  .cert-modal__body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-block: var(--space-lg); scrollbar-width: thin; scrollbar-color: var(--color-grey-300) transparent; }
+  .cert-modal__nav { padding-top: var(--space-md); border-top: 1px solid var(--color-grey-100); }
 }
