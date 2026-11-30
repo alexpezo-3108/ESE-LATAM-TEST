@@ -365,3 +365,10 @@
   let w = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; fit(); } });
 })();
+
+/* Video «Sostenibilidad real»: carga al acercarse y se pausa fuera de pantalla */
+(() => {
+  const v = document.querySelector('[data-sustain-video]'); if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.preload = 'metadata'; return; }
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }, { rootMargin: '200px 0px' }).observe(v);
+})();

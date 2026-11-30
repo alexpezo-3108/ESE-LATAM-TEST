@@ -13,16 +13,16 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-  <link rel="stylesheet" href="css/tokens.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/base.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/components.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/sections/header.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/sections/page-hero.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/sections/page-intro.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/sections/sectors-grid.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/sections/catalogs.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/sections/cta.css?v=mwz9pheg">
-  <link rel="stylesheet" href="css/sections/footer.css?v=mwz9pheg">
+  <link rel="stylesheet" href="css/tokens.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/base.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/components.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/sections/header.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/sections/page-hero.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/sections/page-intro.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/sections/sectors-grid.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/sections/catalogs.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/sections/cta.css?v=mx3fmmfd">
+  <link rel="stylesheet" href="css/sections/footer.css?v=mx3fmmfd">
   <!-- Activa estados iniciales de motion; si motion.js no arranca en 3s, se retiran -->
   <script>
     (function (d) {
@@ -31,12 +31,12 @@
       setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('js-motion'); }, 3000);
     })(document.documentElement);
   </script>
-  <script type="module" src="js/motion.js?v=mwz9pheg"></script>
-  <script src="js/main.js?v=mwz9pheg" defer></script>
-  <script src="js/cookies.js?v=mwz9pheg" defer></script>
-  <script src="js/sections/cta.js?v=mwz9pheg" defer></script>
-  <script src="js/sections/footer.js?v=mwz9pheg" defer></script>
-  <script src="js/cursor.js?v=mwz9pheg" defer></script>
+  <script type="module" src="js/motion.js?v=mx3fmmfd"></script>
+  <script src="js/main.js?v=mx3fmmfd" defer></script>
+  <script src="js/cookies.js?v=mx3fmmfd" defer></script>
+  <script src="js/sections/cta.js?v=mx3fmmfd" defer></script>
+  <script src="js/sections/footer.js?v=mx3fmmfd" defer></script>
+  <script src="js/cursor.js?v=mx3fmmfd" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -145,9 +145,9 @@
       <ul class="chip-list" role="list">
         <li><button class="chip" type="button" data-suggest="Contenedor 240 L">Contenedor 240 L</button></li>
         <li><button class="chip" type="button" data-suggest="Contenedor 1.100 L">Contenedor 1.100 L</button></li>
-        <li><button class="chip" type="button" data-suggest="Papeleras urbanas">Papeleras urbanas</button></li>
+        <li><button class="chip" type="button" data-suggest="Papelera Dinova">Papelera Dinova</button></li>
         <li><button class="chip" type="button" data-suggest="Bagio Smart">Bagio Smart</button></li>
-        <li><button class="chip" type="button" data-suggest="Certificación Blue Angel">Certificación Blue Angel</button></li>
+        <li><button class="chip" type="button" data-suggest="Blue Angel">Certificación Blue Angel</button></li>
         <li><button class="chip" type="button" data-suggest="Distribuidores en Perú">Distribuidores en Perú</button></li>
       </ul>
     </div>
@@ -168,10 +168,10 @@
       <p class="search__empty-text">Revisa la ortografía o prueba con una búsqueda más general.</p>
     </div>
     <div class="search__suggest">
-      <h3 class="search__eyebrow">Prueba con</h3>
+      <h3 class="search__eyebrow">Búsquedas frecuentes</h3>
       <ul class="chip-list" role="list">
         <li><button class="chip" type="button" data-suggest="Contenedor 240 L">Contenedor 240 L</button></li>
-        <li><button class="chip" type="button" data-suggest="Papeleras urbanas">Papeleras urbanas</button></li>
+        <li><button class="chip" type="button" data-suggest="Papelera Dinova">Papelera Dinova</button></li>
         <li><button class="chip" type="button" data-suggest="Bagio Smart">Bagio Smart</button></li>
         <li><button class="chip" type="button" data-suggest="Distribuidores">Distribuidores</button></li>
       </ul>
@@ -204,14 +204,13 @@
       <div class="container">
         <ul class="catalogs-grid" role="list">
           <li id="cat-2-ruedas">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.05">
+            <a class="catalog-card" href="assets/catalogos/catalogo-contenedores-2-ruedas.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.05">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-2-ruedas.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-2-ruedas-940.webp" srcset="assets/img/catalogos/cat-2-ruedas-470.webp 470w, assets/img/catalogos/cat-2-ruedas-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · 2 ruedas</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Contenedores 2 ruedas</h2>
                   <p class="catalog-card__detail">Móviles para reciclaje y desperdicios</p>
                 </div>
@@ -220,14 +219,13 @@
             </a>
           </li>
           <li id="cat-3-ruedas">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.13">
+            <a class="catalog-card" href="assets/catalogos/catalogo-contenedores-3-ruedas.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.13">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-3-ruedas.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-3-ruedas-940.webp" srcset="assets/img/catalogos/cat-3-ruedas-470.webp 470w, assets/img/catalogos/cat-3-ruedas-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · 3 ruedas</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Contenedores 3 ruedas</h2>
                   <p class="catalog-card__detail">360 L – 500 L · Modelo compacto</p>
                 </div>
@@ -236,14 +234,13 @@
             </a>
           </li>
           <li id="cat-4-ruedas">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.21">
+            <a class="catalog-card" href="assets/catalogos/catalogo-contenedores-4-ruedas-tapa-plana.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.21">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-4-ruedas.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-4-ruedas-940.webp" srcset="assets/img/catalogos/cat-4-ruedas-470.webp 470w, assets/img/catalogos/cat-4-ruedas-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · 4 ruedas</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Contenedores 4 ruedas – Tapa plana</h2>
                   <p class="catalog-card__detail">500 L, 660 L, 770 L y 1.100 L</p>
                 </div>
@@ -252,14 +249,13 @@
             </a>
           </li>
           <li id="cat-4-ruedas-spl">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.05">
+            <a class="catalog-card" href="assets/catalogos/catalogo-contenedores-4-ruedas-1100l-split-lid.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.05">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-4-ruedas-spl.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-4-ruedas-spl-940.webp" srcset="assets/img/catalogos/cat-4-ruedas-spl-470.webp 470w, assets/img/catalogos/cat-4-ruedas-spl-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · 4 ruedas</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Contenedores 4 ruedas – 1.100 L SPL</h2>
                   <p class="catalog-card__detail">Split Lid · Tapa dividida para residuos y reciclables</p>
                 </div>
@@ -268,14 +264,13 @@
             </a>
           </li>
           <li id="cat-biologicos">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.13">
+            <a class="catalog-card" href="assets/catalogos/catalogo-contenedores-biologicos-2-ruedas.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.13">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-biologicos.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-biologicos-940.webp" srcset="assets/img/catalogos/cat-biologicos-470.webp 470w, assets/img/catalogos/cat-biologicos-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · 2 ruedas</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Contenedores biológicos 2 ruedas</h2>
                   <p class="catalog-card__detail">Bio Select · Para residuos orgánicos</p>
                 </div>
@@ -284,14 +279,13 @@
             </a>
           </li>
           <li id="cat-domesticos">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.21">
+            <a class="catalog-card" href="assets/catalogos/catalogo-contenedores-domesticos.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.21">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-domesticos.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-domesticos-940.webp" srcset="assets/img/catalogos/cat-domesticos-470.webp 470w, assets/img/catalogos/cat-domesticos-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · Preclasificación</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Contenedores domésticos</h2>
                   <p class="catalog-card__detail">Preclasificación de materiales reciclables</p>
                 </div>
@@ -300,14 +294,13 @@
             </a>
           </li>
           <li id="cat-papeleras">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.05">
+            <a class="catalog-card" href="assets/catalogos/catalogo-papeleras.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.05">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-papeleras.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-papeleras-940.webp" srcset="assets/img/catalogos/cat-papeleras-470.webp 470w, assets/img/catalogos/cat-papeleras-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · Papeleras</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Papeleras</h2>
                   <p class="catalog-card__detail">Para espacios públicos</p>
                 </div>
@@ -316,14 +309,13 @@
             </a>
           </li>
           <li id="cat-semi-soterrados">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.13">
+            <a class="catalog-card" href="assets/catalogos/catalogo-semi-soterrados.pdf" target="_blank" rel="noopener" data-catalog-pdf data-reveal="up" data-reveal-delay="0.13">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-semi-soterrados.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-semi-soterrados-940.webp" srcset="assets/img/catalogos/cat-semi-soterrados-470.webp 470w, assets/img/catalogos/cat-semi-soterrados-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · Semi soterrados</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Semi soterrados</h2>
                   <p class="catalog-card__detail">Bagio Smart · Sistemas de residuos semi soterrados</p>
                 </div>
@@ -332,14 +324,13 @@
             </a>
           </li>
           <li id="cat-general">
-            <a class="catalog-card" href="#" data-catalog-pdf data-reveal="up" data-reveal-delay="0.21">
+            <a class="catalog-card" href="assets/catalogos/catalogo-productos-ese-2024.pdf" download data-catalog-pdf data-reveal="up" data-reveal-delay="0.21">
               <div class="catalog-card__cover">
-                <!-- <img src="assets/img/catalogos/cat-general.webp" width="500" height="700" alt="" loading="lazy" decoding="async"> -->
-                <div class="placeholder placeholder--light" aria-hidden="true"><span class="placeholder__label">Portada del catálogo</span></div>
+                <img src="assets/img/catalogos/cat-general-940.webp" srcset="assets/img/catalogos/cat-general-470.webp 470w, assets/img/catalogos/cat-general-940.webp 940w" sizes="(min-width: 64em) 30vw, (min-width: 48em) 46vw, 92vw" width="940" height="1320" alt="" loading="lazy" decoding="async">
               </div>
               <div class="catalog-card__body">
                 <div class="catalog-card__copy">
-                  <p class="catalog-card__eyebrow">Catálogo PDF · Catálogo general</p>
+                  <p class="catalog-card__eyebrow">Catálogo PDF</p>
                   <h2 class="catalog-card__title">Catálogo de productos ESE 2024</h2>
                   <p class="catalog-card__detail">Toda nuestra línea de contenedores</p>
                 </div>

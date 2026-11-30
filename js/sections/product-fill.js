@@ -190,17 +190,58 @@
   document.querySelectorAll('main a[href="productos.html"]').forEach((a) => { a.href = href; });
 })();
 
-/* Ficha técnica (PDF) de la capacidad elegida */
+/* Ficha técnica (PDF) de la capacidad elegida: se abre en pestaña nueva.
+   Varias fichas (v.pdfs) → menú desplegable; ninguna → «Ficha técnica próximamente» */
 (() => {
   const id = new URLSearchParams(location.search).get('id') || 'cl';
   const p = (window.PRODUCTS || []).find((x) => x.id === id); if (!p) return;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const btns = [...document.querySelectorAll('[data-pd-pdf]')];
+  const ICON = '<i class="ph ph-download-simple" aria-hidden="true"></i>';
+  const closeAll = () => btns.forEach((a) => { const w = a.closest('.dd'); if (w && w.classList.contains('is-open')) { w.classList.remove('is-open'); a.setAttribute('aria-expanded', 'false'); } });
+  btns.forEach((a, i) => {
+    a.removeAttribute('download');
+    const wrap = document.createElement('span'); wrap.className = 'dd pd-pdf-dd' + (a.classList.contains('pd-bar__pdf') ? ' pd-pdf-dd--up' : '');
+    a.before(wrap); wrap.appendChild(a);
+    const list = document.createElement('ul'); list.className = 'dd__list'; list.setAttribute('role', 'menu'); list.id = 'pd-pdf-menu-' + i;
+    wrap.appendChild(list);
+    a.addEventListener('click', (e) => {
+      if (!wrap.dataset.multi) return;
+      e.preventDefault();
+      const open = !wrap.classList.contains('is-open');
+      closeAll(); wrap.classList.toggle('is-open', open); a.setAttribute('aria-expanded', String(open));
+      if (open) list.querySelector('a')?.focus({ preventScroll: true });
+    });
+    list.addEventListener('click', (e) => { if (e.target.closest('a')) closeAll(); });
+    wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); a.focus(); } });
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.pd-pdf-dd')) closeAll(); });
   const sync = () => {
     const b = document.querySelector('[data-pd] [data-cap][aria-checked="true"]');
     const v = (b && p.variants[+b.dataset.vi]) || p.variants[0];
-    document.querySelectorAll('[data-pd-pdf]').forEach((a) => {
-      const ok = !!(v && v.pdf);
-      if (ok) { a.href = v.pdf; a.setAttribute('download', v.pdf.split('/').pop()); a.removeAttribute('aria-disabled'); a.title = 'Ficha técnica ' + p.name + ' ' + v.label; }
-      else { a.removeAttribute('href'); a.removeAttribute('download'); a.setAttribute('aria-disabled', 'true'); a.title = 'Ficha técnica disponible pronto'; }
+    const many = v && v.pdfs && v.pdfs.length > 1 ? v.pdfs : null;
+    const single = v && (v.pdf || (v.pdfs && v.pdfs.length === 1 && v.pdfs[0].href));
+    btns.forEach((a) => {
+      const wrap = a.closest('.dd'), list = wrap.querySelector('.dd__list');
+      wrap.classList.remove('is-open'); delete wrap.dataset.multi;
+      ['aria-haspopup', 'aria-expanded', 'aria-controls'].forEach((k) => a.removeAttribute(k));
+      list.innerHTML = '';
+      if (many) {
+        wrap.dataset.multi = '1';
+        a.setAttribute('href', '#'); a.removeAttribute('target'); a.removeAttribute('aria-disabled');
+        a.setAttribute('aria-haspopup', 'menu'); a.setAttribute('aria-expanded', 'false'); a.setAttribute('aria-controls', list.id);
+        a.innerHTML = ICON + 'Ficha técnica (PDF)<i class="ph ph-caret-down pd-pdf-dd__caret" aria-hidden="true"></i>';
+        a.title = 'Elige la versión de ' + p.name;
+        list.innerHTML = many.map((d) => `<li role="none"><a class="dd__opt" role="menuitem" href="${esc(d.href)}" target="_blank" rel="noopener"><i class="ph ph-file-pdf" aria-hidden="true"></i><span class="dd__text">${esc(d.label)}</span></a></li>`).join('');
+      } else if (single) {
+        a.href = single; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('aria-disabled');
+        a.innerHTML = ICON + 'Ficha técnica (PDF)';
+        a.title = 'Ficha técnica ' + p.name + ' ' + v.label + ' (se abre en una pestaña nueva)';
+      } else {
+        a.removeAttribute('href'); a.removeAttribute('target'); a.setAttribute('aria-disabled', 'true');
+        a.innerHTML = ICON + 'Ficha técnica próximamente';
+        a.removeAttribute('title');
+      }
     });
   };
   document.addEventListener('click', (e) => { if (e.target.closest('[data-pd] [data-cap]')) setTimeout(sync, 0); });

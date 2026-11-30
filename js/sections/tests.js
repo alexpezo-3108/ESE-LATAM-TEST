@@ -54,6 +54,8 @@
     box.classList.remove('is-open');
     count.textContent = (i + 1) + ' de ' + tabs.length + ' pruebas';
     video.setAttribute('aria-label', 'Video: ' + t.querySelector('.pd-test__title').textContent);
+    const fr = video.querySelector('.pd-video__yt');
+    if (fr && t.dataset.yt) { fr.src = 'https://www.youtube-nocookie.com/embed/' + t.dataset.yt + '?rel=0'; fr.title = 'Video: ' + t.querySelector('.pd-test__title').textContent; }
     burst();
     video.classList.add('is-swapping'); setTimeout(() => video.classList.remove('is-swapping'), 250);
   }));

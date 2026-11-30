@@ -2,7 +2,7 @@
    Casos reales (cards tipo blog)
    ========================================================================== */
 .s-cases { padding-block: var(--space-section) calc(var(--space-section) * 0.6); overflow-x: clip; /* el carrusel mobile sangra con 50vw (incluye scrollbar) */ }
-.s-cases .section-intro { align-items: flex-end; margin-bottom: clamp(2rem, 1.5rem + 2vw, 5.5rem); }
+.s-cases .section-intro { align-items: flex-end; margin-bottom: var(--space-head-gap); }
 .s-cases__list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -30,7 +30,7 @@
 /* Degradado de lectura + velo que se oscurece al hover */
 .case__link::before, .case__link::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .case__link::before { background: linear-gradient(180deg, rgb(13 22 45 / 0.35) 0%, transparent 25%, transparent 50%, rgb(13 22 45 / 0.8) 100%); }
-.case__link::after { background: rgb(8 14 32 / 0.55); opacity: 0; transition: opacity 0.5s var(--ease-out); }
+.case__link::after { background: rgb(8 14 32 / 0.72); opacity: 0; transition: opacity 0.5s var(--ease-out); }
 .case__tag {
   align-self: flex-start;
   padding: 0.3rem 0.75rem;
@@ -149,3 +149,12 @@
   .case__link:hover .case__bottom, .case__link:focus-visible .case__bottom { gap: var(--space-md); }
   .case__link:hover .case__stats, .case__link:focus-visible .case__stats { max-height: 8rem; padding-bottom: var(--space-md); border-bottom-color: rgb(255 255 255 / 0.35); clip-path: inset(0); transform: none; }
 }
+
+/* Métricas de card: valor en 1 línea, etiqueta máx. 2 líneas con «…» */
+.case__stats > div { min-width: 0; }
+.case__stat-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.case__stat-l { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; line-height: 1.35; }
+/* Descripción corta de card: máx. 2 líneas con «…» */
+.case .case__desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+/* Blog: título corto de card, máx. 3 líneas con «…» (también en hover) */
+.case__title.case__title--clamp, .case__link:hover .case__title.case__title--clamp, .case__link:focus-visible .case__title.case__title--clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }

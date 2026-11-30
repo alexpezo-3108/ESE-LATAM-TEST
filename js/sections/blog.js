@@ -12,24 +12,26 @@
   const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-  // Opciones de los selects desde los datos
-  Object.entries(KEYS).forEach(([k, field]) => {
-    const sel = $('[data-filter="' + k + '"]');
-    [...new Set(POSTS.map((p) => p[field]))].sort((a, b) => a.localeCompare(b, 'es')).forEach((v) => sel.add(new Option(v, v)));
-  });
+  // Opciones de los selects: categorías y sectores en orden fijo (los de la web); etiquetas desde los datos
+  const CATS = ['Casos de éxito', 'Eventos y ferias', 'Sostenibilidad', 'Novedades'];
+  const SECTORS = ['Municipalidades y gobiernos locales', 'Empresas de recolección', 'Inmobiliarias y desarrolladores', 'Salud y hospitalario', 'Instituciones educativas', 'Supermercados y aeropuertos', 'Restaurantes y hostelería', 'Uso doméstico'];
+  const TAGS = [...new Set(POSTS.flatMap((p) => p.tags || []))].sort((a, b) => a.localeCompare(b, 'es'));
+  const OPTS = { cat: CATS, sector: SECTORS, tag: TAGS };
+  Object.keys(KEYS).forEach((k) => { const sel = $('[data-filter="' + k + '"]'); OPTS[k].forEach((v) => sel.add(new Option(v, v))); });
+  // Fecha "AAAA-MM"; sin fecha va primero (entrada vigente) y respeta el orden del CSV
+  const dateKey = (p) => (p.date || '9999-99') + '-' + String(999 - (p.order || 0)).padStart(3, '0');
 
   // Misma card que "Casos reales" (sector-municipalidades)
   const card = (p) => `<li class="case"><a class="case__link" href="${p.href}">
     <div class="case__media" aria-hidden="true">${p.img ? `<img src="${p.img}" alt="" loading="lazy" decoding="async">` : '<div class="placeholder"></div>'}</div>
     <div class="case__tags">
-      <span class="case__tag${p.cat === 'Caso de éxito' ? ' case__tag--accent' : ''}">${esc(p.cat)}</span>
-      ${p.country ? `<span class="case__tag">${esc(p.country)}</span>` : ''}
+      <span class="case__tag${p.cat === 'Casos de éxito' ? ' case__tag--accent' : ''}">${esc(p.cat)}</span>
     </div>
     <div class="case__bottom">
       ${p.stats ? `<div class="case__stats">${p.stats.map(([n, l]) => `<div><span class="case__stat-n">${esc(n)}</span><span class="case__stat-l">${esc(l)}</span></div>`).join('')}</div>` : ''}
       <div class="case__foot">
         <div class="case__copy">
-          <h2 class="case__title">${esc(p.title)}</h2>
+          <h2 class="case__title case__title--clamp" title="${esc(p.title)}">${esc(p.shortTitle || p.title)}</h2>
           <div class="case__more"><p class="case__desc">${esc(p.desc || '')}</p></div>
         </div>
         <span class="case__arrow" aria-hidden="true"><i class="ph-bold ph-arrow-up-right"></i></span>
@@ -40,11 +42,11 @@
   const filtered = () => {
     const q = norm(state.q.trim());
     let list = POSTS.filter((p) =>
-      (!q || norm(p.title + ' ' + p.cat + ' ' + p.sector + ' ' + p.tag + ' ' + (p.country || '')).includes(q)) &&
-      (!state.cat || p.cat === state.cat) && (!state.sector || p.sector === state.sector) && (!state.tag || p.tag === state.tag));
-    if (state.sort === 'new') list.sort((a, b) => b.date.localeCompare(a.date));
-    if (state.sort === 'old') list.sort((a, b) => a.date.localeCompare(b.date));
-    if (state.sort === 'az') list.sort((a, b) => a.title.localeCompare(b.title, 'es'));
+      (!q || norm([p.title, p.shortTitle, p.cat, p.sector, p.tag, p.country, p.place, p.desc].join(' ')).includes(q)) &&
+      (!state.cat || p.cat === state.cat) && (!state.sector || (p.sectors || []).includes(state.sector)) && (!state.tag || (p.tags || []).includes(state.tag)));
+    if (state.sort === 'new') list.sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
+    if (state.sort === 'old') list.sort((a, b) => dateKey(a).localeCompare(dateKey(b)));
+    if (state.sort === 'az') list.sort((a, b) => (a.shortTitle || a.title).localeCompare(b.shortTitle || b.title, 'es'));
     return list;
   };
 

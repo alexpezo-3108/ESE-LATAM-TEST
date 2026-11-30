@@ -27,7 +27,7 @@
 .s-sectors__body {
   display: grid;
   grid-template-columns: var(--aside-w) minmax(0, 1fr);
-  margin-top: var(--space-5xl);
+  margin-top: var(--space-head-gap);
 }
 
 .s-sectors__aside {

@@ -688,3 +688,20 @@ html.is-modal-open { overflow: hidden; }
   .pd-options > .pd-opt--color { order: -1; margin-top: 0; padding-top: 0; border-top: 0; }
   .pd-options > .pd-opt:first-child { margin-top: clamp(var(--space-md), 3svh, var(--space-xl)); padding-top: clamp(var(--space-md), 3svh, var(--space-xl)); border-top: 1px solid rgb(255 255 255 / 0.16); }
 }
+
+/* Ficha técnica con varias versiones (p. ej. CL BIO): mismo dropdown .dd del sitio */
+.pd-pdf-dd { display: inline-flex; }
+.pd-pdf-dd > .btn { width: 100%; }
+.pd-pdf-dd .dd__list { left: 0; right: auto; min-width: max(100%, 16rem); color: var(--color-neutral-900); }
+.pd-pdf-dd--up .dd__list { top: auto; bottom: calc(100% + 0.5rem); }
+.pd-pdf-dd .dd__opt { color: inherit; text-decoration: none; }
+.pd-pdf-dd .dd__opt:hover, .pd-pdf-dd .dd__opt:focus-visible { background: var(--color-grey-50); outline: none; }
+.pd-pdf-dd .dd__opt > i { font-size: 1.125rem; color: var(--color-navy-500); }
+.pd-pdf-dd__caret { margin-left: 0.25rem; transition: rotate var(--dur-fast) var(--ease-out); }
+.pd-pdf-dd.is-open .pd-pdf-dd__caret { rotate: 180deg; }
+
+/* «Funcionando en la práctica»: mismo efecto que «Valida certificados originales» (paso más cercano al centro, encendido) */
+[data-lit].is-lit-ready .field-step { opacity: 0.45; transform: scale(0.985); box-shadow: 0 0 0 0 rgb(0 30 96 / 0); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out); }
+[data-lit].is-lit-ready .field-step .field-step__num { filter: saturate(0.3); transition: filter 0.5s var(--ease-out); }
+[data-lit].is-lit-ready .field-step.is-lit { opacity: 1; transform: none; box-shadow: 0 1.5rem 3rem -1.75rem rgb(0 30 96 / 0.28), 0 0.25rem 0.75rem -0.25rem rgb(0 30 96 / 0.08); }
+[data-lit].is-lit-ready .field-step.is-lit .field-step__num { filter: none; }
