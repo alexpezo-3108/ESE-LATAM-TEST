@@ -42,7 +42,7 @@
     </header>
     <div class="dealer-card__info">
       ${info('user', 'Representante', esc(d.rep))}
-      ${info('phone', 'Teléfono', `<a href="tel:${d.phone.replace(/\s/g, '')}">${esc(d.phone)}</a>`)}
+      ${info('phone', 'Teléfono', d.phone ? `<a href="tel:${d.phone.replace(/\s/g, '')}">${esc(d.phone)}</a>` : '—')}
       ${info('envelope-simple', 'Correo', `<a href="mailto:${d.email}">${esc(d.email)}</a>`)}
       ${info('globe', 'Sitio web', d.web ? `<a href="${d.web}" target="_blank" rel="noopener" title="${esc(host(d.web))}">${esc(host(d.web))}</a>` : '—')}
     </div>

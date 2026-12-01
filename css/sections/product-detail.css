@@ -273,6 +273,15 @@ html.is-modal-open { overflow: hidden; }
 .buy-card__actions .btn:only-child { flex: 1; width: 100%; }
 .buy-card__actions .btn--split { min-width: 0; }
 .buy-card__actions .btn--split .btn__label { flex: 1; text-align: center; }
+/* Botones: los mismos de la tarjeta de Distribuidores (Visitar web · WhatsApp); correo/ESE: botón «Contacto» del navbar */
+.buy-card__actions .btn--ghost { background: #fff; }
+/* Cotizar (acción principal) primero y más ancho; «Visitar web» al lado, a su ancho */
+.buy-card__actions .buy-card__wa { flex: 1 1 auto; }
+.buy-card__wa-short { display: none; }
+@media (max-width: 47.99em) { .buy-card__wa-full { display: none; } .buy-card__wa-short { display: inline; } }
+.buy-card__cta { justify-content: space-between; }
+
+
 .buy-card > * { min-width: 0; }
 @media (max-width: 47.99em) {
   .buy { width: 100%; max-height: 92svh; margin: auto 0 0; }
