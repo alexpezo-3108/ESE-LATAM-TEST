@@ -15,10 +15,10 @@
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
   <link rel="stylesheet" href="css/tokens.css?v=mx3e7sso">
   <link rel="stylesheet" href="css/base.css?v=mx3e7sso">
-  <link rel="stylesheet" href="css/components.css?v=mx3ieg4b">
-  <link rel="stylesheet" href="css/sections/header.css?v=mx3e7sso">
+  <link rel="stylesheet" href="css/components.css?v=mx7tt6kr">
+  <link rel="stylesheet" href="css/sections/header.css?v=mx7qo573">
   <link rel="stylesheet" href="css/sections/page-hero.css?v=mx3e7sso">
-  <link rel="stylesheet" href="css/sections/cert-list.css?v=mx3h32k4">
+  <link rel="stylesheet" href="css/sections/cert-list.css?v=mx7spo8x">
   <link rel="stylesheet" href="css/sections/cert-why.css?v=mx3e7sso">
   <link rel="stylesheet" href="css/sections/tests.css?v=mx3e7sso">
   <link rel="stylesheet" href="css/sections/goals.css?v=mx3e7sso">
@@ -36,13 +36,13 @@
       setTimeout(function () { if (!d.classList.contains('motion-ready')) d.classList.remove('js-motion'); }, 3000);
     })(document.documentElement);
   </script>
-  <script src="js/data/blog-posts.js?v=mx3e7sso" defer></script>
+  <script src="js/data/blog-posts.js?v=mx7t9ymh" defer></script>
   <script src="js/sections/cases-feed.js?v=mx3e7sso" defer></script>
   <script type="module" src="js/motion.js?v=mx3e7sso"></script>
   <script src="js/main.js?v=mx3ka6gg" defer></script>
   <script src="js/cookies.js?v=mx3e7sso" defer></script>
   <script src="js/particles.js?v=mx3e7sso" defer></script>
-  <script src="js/sections/cert-list.js?v=mx3e7sso" defer></script>
+  <script src="js/sections/cert-list.js?v=mx7spo8x" defer></script>
   <script src="js/sections/tests.js?v=mx3e7sso" defer></script>
   <script src="js/sections/goals.js?v=mx3e7sso" defer></script>
   <script src="js/sections/blue-angel.js?v=mx3e7sso" defer></script>
@@ -70,14 +70,14 @@
                 Productos <i class="nav__chevron ph-light ph-caret-down" aria-hidden="true"></i>
               </button>
               <ul class="nav__sub nav__sub--rich" id="sub-productos" role="list">
-                <li class="nav__sub-head"><a class="nav__sublink nav__sublink--all" href="productos.html">Ver todos los productos <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a></li>
                 <li><a class="nav__sublink" href="productos.html?categoria=Contenedores%202%20ruedas#catalogo"><span class="nav__sublink-title">Contenedores 2 ruedas</span></a></li>
                 <li><a class="nav__sublink" href="productos.html?categoria=Contenedores%203%20ruedas#catalogo"><span class="nav__sublink-title">Contenedores 3 ruedas</span></a></li>
                 <li><a class="nav__sublink" href="productos.html?categoria=Contenedores%204%20ruedas#catalogo"><span class="nav__sublink-title">Contenedores 4 ruedas</span></a></li>
-                <li><a class="nav__sublink" href="productos.html?categoria=Soterrados#catalogo"><span class="nav__sublink-title">Semi soterrados</span></a></li>
                 <li><a class="nav__sublink" href="productos.html?categoria=Papeleras#catalogo"><span class="nav__sublink-title">Papeleras</span></a></li>
-                <li><a class="nav__sublink" href="productos.html?categoria=Contenedores%20dom%C3%A9sticos#catalogo"><span class="nav__sublink-title">Contenedores domésticos</span></a></li>
-                <li class="nav__sub-footer"><a class="nav__sublink nav__sublink--quiet" href="catalogos.html">Ver catálogos <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a></li>
+                <li><a class="nav__sublink" href="productos.html?categoria=Soterrados#catalogo"><span class="nav__sublink-title">Soterrados</span></a></li>
+                <li><a class="nav__sublink" href="productos.html?categoria=Residuos%20en%20Interiores#catalogo"><span class="nav__sublink-title">Residuos en Interiores</span></a></li>
+                <li><a class="nav__sublink" href="productos.html?categoria=Compostaje%20dom%C3%A9stico#catalogo"><span class="nav__sublink-title">Compostaje doméstico</span></a></li>
+                <li class="nav__sub-footer nav__sub-footer--split"><a class="nav__sublink nav__sublink--all" href="productos.html">Ver todos los productos <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a><a class="nav__sublink nav__sublink--quiet" href="catalogos.html">Ver catálogos <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a></li>
               </ul>
             </li>
             <li class="nav__item nav__item--has-sub">
@@ -107,7 +107,17 @@
                 <li><a class="nav__sublink" href="impacto.html"><span class="nav__sublink-title">Impacto</span><span class="nav__sublink-desc">Economía circular y método Circulogic</span></a></li>
               </ul>
             </li>
-            <li class="nav__item"><a class="nav__link" href="blog.html">Blog <i class="nav__arrow ph-light ph-arrow-right" aria-hidden="true"></i></a></li>
+            <li class="nav__item nav__item--has-sub">
+              <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sub-blog" data-href="blog.html">
+                Blog <i class="nav__chevron ph-light ph-caret-down" aria-hidden="true"></i>
+              </button>
+              <ul class="nav__sub nav__sub--rich" id="sub-blog" role="list">
+                <li><a class="nav__sublink" href="blog.html?categoria=Casos%20de%20%C3%A9xito#articulos"><span class="nav__sublink-title">Casos de éxito</span></a></li>
+                <li><a class="nav__sublink" href="blog.html?categoria=Eventos%20y%20ferias#articulos"><span class="nav__sublink-title">Eventos y ferias</span></a></li>
+                <li><a class="nav__sublink" href="blog.html?categoria=Sostenibilidad#articulos"><span class="nav__sublink-title">Sostenibilidad</span></a></li>
+                <li class="nav__sub-footer"><a class="nav__sublink nav__sublink--all" href="blog.html">Ver todo el blog <i class="ph-light ph-arrow-right" aria-hidden="true"></i></a></li>
+              </ul>
+            </li>
           </ul>
 
           <!-- Solo mobile -->
@@ -121,6 +131,8 @@
               <li><a class="social__link" href="https://pe.linkedin.com/company/eselatam" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="brand-icon brand-icon--linkedin" aria-hidden="true"></span></a></li>
               <li><a class="social__link" href="https://www.instagram.com/eselatam/" target="_blank" rel="noopener" aria-label="Instagram"><span class="brand-icon brand-icon--instagram" aria-hidden="true"></span></a></li>
               <li><a class="social__link" href="https://www.facebook.com/EseLatamSouth/" target="_blank" rel="noopener" aria-label="Facebook"><span class="brand-icon brand-icon--facebook" aria-hidden="true"></span></a></li>
+              <li><a class="social__link" href="https://www.youtube.com/channel/UCJ-8ksq3lHjMdsIX2vuyEJA" target="_blank" rel="noopener" aria-label="YouTube"><span class="brand-icon brand-icon--youtube" aria-hidden="true"></span></a></li>
+              <li><a class="social__link" href="https://www.tiktok.com/@eselatam" target="_blank" rel="noopener" aria-label="TikTok"><span class="brand-icon brand-icon--tiktok" aria-hidden="true"></span></a></li>
             </ul>
           </div>
         </nav>
@@ -248,18 +260,18 @@
         <div class="s-certlist__filters" data-reveal="up" data-reveal-delay="0.25">
           <div class="tabs tabs--pill s-certlist__tabs" role="tablist" aria-label="Categorías de certificación" data-tabs>
             <span class="tabs__indicator" aria-hidden="true"></span>
-            <button class="tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="certlist-grid" data-value="todas">Todas (8)</button>
+            <button class="tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="certlist-grid" data-value="todas">Todas (9)</button>
             <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="certlist-grid" data-value="ambiental" tabindex="-1">Ambiental (2)</button>
             <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="certlist-grid" data-value="calidad" tabindex="-1">Calidad y gestión (3)</button>
-            <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="certlist-grid" data-value="producto" tabindex="-1">Producto y seguridad (3)</button>
+            <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="certlist-grid" data-value="producto" tabindex="-1">Producto y seguridad (4)</button>
           </div>
           <label class="select s-certlist__select">
             <span class="select__label">Filtrar por categoría</span>
             <select class="select__input" data-certlist-select>
-              <option value="todas">Todas (8)</option>
+              <option value="todas">Todas (9)</option>
               <option value="ambiental">Ambiental (2)</option>
               <option value="calidad">Calidad y gestión (3)</option>
-              <option value="producto">Producto y seguridad (3)</option>
+              <option value="producto">Producto y seguridad (4)</option>
             </select>
             <i class="select__icon ph-bold ph-caret-down" aria-hidden="true"></i>
           </label>
@@ -303,12 +315,22 @@
                 <template class="cert-card__detail"><p>DEKRA es líder mundial en inspección, verificación y certificación, y opera como organismo independiente acreditado internacionalmente. Su marca acredita que el producto fue probado minuciosamente y cumple las normas de funcionamiento y seguridad de la Unión Europea.</p><p>Para nuestros clientes significa menos riesgos de fallas, mayor confianza en cada compra y la tranquilidad de contar con un contenedor verificado por un tercero independiente.</p></template>
               </button>
             </li>
+            <li class="cert-card-item" data-cat="producto">
+              <button class="cert-card" type="button" aria-haspopup="dialog" aria-label="Ergonomía IGR: ver más información">
+                <span class="cert-card__top"><span class="cert-card__tag">Producto y seguridad</span><span class="cert-card__go" aria-hidden="true"><i class="ph ph-arrow-right"></i></span></span>
+                <span class="cert-card__name">Ergonomía IGR</span>
+                <span class="cert-card__desc">Sello «Producto Ergonómico» que certifica un diseño pensado para la salud de los equipos de recolección.</span>
+                <span class="cert-card__logo"><img class="cert-card__logo-img--wide" src="assets/img/certificaciones/igr-ergonomia.png" alt="" loading="lazy" decoding="async"></span>
+                <span class="cert-card__note"><i class="ph-bold ph-info" aria-hidden="true"></i><span>Aplica solo al contenedor de 1.100 L de nueva generación.</span></span>
+                <template class="cert-card__detail"><p>El Instituto de Salud y Ergonomía (IGR) de Alemania otorgó el sello «Producto Ergonómico» a nuestro contenedor de 1.100 L de nueva generación, en sus versiones Tapa Plana y Tapa Split. Es una confirmación independiente de su usabilidad y ergonomía en el trabajo diario.</p><p>Su diseño rompe con 50 años de estándares sin cambios: el freno ERGOSTOP se acciona desde el frente sin patear las ruedas, el apoyo ERGOSTEP ayuda a subir el contenedor a la vereda y la manija central ERGOGRIP permite moverlo en línea recta, sin que gire. Así se reduce el esfuerzo de los equipos de recolección en cada jornada.</p></template>
+              </button>
+            </li>
             <li class="cert-card-item" data-cat="calidad">
               <button class="cert-card" type="button" aria-haspopup="dialog" aria-label="ISO 50001: ver más información">
                 <span class="cert-card__top"><span class="cert-card__tag">Calidad y gestión</span><span class="cert-card__go" aria-hidden="true"><i class="ph ph-arrow-right"></i></span></span>
                 <span class="cert-card__name">ISO 50001</span>
                 <span class="cert-card__desc">Gestión eficiente de la energía en nuestros procesos de fabricación.</span>
-                <span class="cert-card__logo"><img src="assets/img/certificaciones/lloyds.png" alt="" loading="lazy" decoding="async"></span>
+                <span class="cert-card__logo"><img src="assets/img/certificaciones/lloyds-iso50001.png?v=mx7qzox4" alt="" loading="lazy" decoding="async"></span>
                 <template class="cert-card__detail"><p>Cada año, Lloyd’s Register (LRQA) audita el Sistema de Gestión de la Energía de nuestras plantas de Neuruppin y Olpe, en Alemania, para verificar que cumplimos nuestras metas de eficiencia.</p><p>Nuestras instalaciones son cada vez más eficientes energéticamente, y lo complementamos con acciones para optimizar el consumo en cada etapa. Fabricar con menos energía también reduce la huella de carbono de cada contenedor que entregamos.</p></template>
               </button>
             </li>
@@ -326,7 +348,7 @@
                 <span class="cert-card__top"><span class="cert-card__tag">Ambiental</span><span class="cert-card__go" aria-hidden="true"><i class="ph ph-arrow-right"></i></span></span>
                 <span class="cert-card__name">ISO 14001</span>
                 <span class="cert-card__desc">Sistema de gestión ambiental de nuestras operaciones.</span>
-                <span class="cert-card__logo"><img src="assets/img/certificaciones/lloyds.png" alt="" loading="lazy" decoding="async"></span>
+                <span class="cert-card__logo"><img src="assets/img/certificaciones/lloyds-iso14001.png?v=mx7qzox4" alt="" loading="lazy" decoding="async"></span>
                 <template class="cert-card__detail"><p>Cada año, Lloyd’s Register (LRQA) audita nuestro Sistema de Gestión Ambiental, una certificación que mantenemos desde 2001 en la producción y venta de contenedores.</p><p>Seguimos mejorando el equilibrio entre medio ambiente, sociedad y economía: reducimos los impactos ambientales de nuestras actividades, usamos los recursos de forma eficiente y mitigamos los efectos de condiciones externas a la organización.</p></template>
               </button>
             </li>
@@ -335,7 +357,7 @@
                 <span class="cert-card__top"><span class="cert-card__tag">Calidad y gestión</span><span class="cert-card__go" aria-hidden="true"><i class="ph ph-arrow-right"></i></span></span>
                 <span class="cert-card__name">ISO 45001</span>
                 <span class="cert-card__desc">Sistema de gestión de la seguridad y salud en el trabajo.</span>
-                <span class="cert-card__logo"><span class="placeholder" aria-hidden="true"><span class="placeholder__label">ISO 45001 · logo pendiente</span></span></span>
+                <span class="cert-card__logo"><img src="assets/img/certificaciones/dekra-iso45001.png?v=mx7rosyt" alt="" loading="lazy" decoding="async"></span>
                 <template class="cert-card__detail"><p>Nuestra planta de producción en Neuruppin, Alemania, cuenta con un sistema de gestión de seguridad y salud en el trabajo certificado por DEKRA según ISO 45001.</p><p>Un lugar de trabajo sano y seguro es nuestra prioridad número uno, y la certificación nos compromete con la mejora continua: riesgos identificados y controlados, capacitación permanente del personal e indicadores de seguridad auditados.</p></template>
               </button>
             </li>
@@ -362,7 +384,7 @@
               <li><span class="avatar" tabindex="0" aria-describedby="tip-why-din"><img src="assets/img/certificaciones/din.png" width="44" height="44" alt="DIN" loading="lazy"><span class="tooltip" role="tooltip" id="tip-why-din">DIN</span></span></li>
               <li><span class="avatar" tabindex="0" aria-describedby="tip-why-dekra"><img src="assets/img/certificaciones/dekra.png" width="44" height="44" alt="DEKRA" loading="lazy"><span class="tooltip" role="tooltip" id="tip-why-dekra">DEKRA</span></span></li>
             </ul>
-            <p class="s-why__proof-text"><strong>8 certificaciones</strong><span>Auditadas por terceros</span></p>
+            <p class="s-why__proof-text"><strong>9 certificaciones</strong><span>Auditadas por terceros</span></p>
           </div>
         </div>
 
@@ -373,7 +395,7 @@
             <div class="s-why__row"><dt>Años de experiencia</dt><dd>+80 años</dd></div>
             <div class="s-why__row"><dt>Plástico reciclado</dt><dd>80 %</dd></div>
             <div class="s-why__row"><dt>Norma europea</dt><dd>EN 840</dd></div>
-            <div class="s-why__row"><dt>Certificaciones</dt><dd>8</dd></div>
+            <div class="s-why__row"><dt>Certificaciones</dt><dd>9</dd></div>
             <div class="s-why__row"><dt>Auditorías externas</dt><dd>Anuales</dd></div>
             <div class="s-why__row"><dt>Sello de calidad</dt><dd>100 %</dd></div>
           </dl>
@@ -748,6 +770,7 @@
             <span class="cert-card__tag" data-cm-tag></span>
             <h2 class="cert-modal__title" id="cert-modal-title" data-cm-name></h2>
             <p class="cert-modal__desc" data-cm-desc></p>
+            <p class="cert-modal__note" data-cm-note hidden><i class="ph-bold ph-info" aria-hidden="true"></i><span></span></p>
           </div>
           <button class="icon-btn cert-modal__close" type="button" aria-label="Cerrar" data-cm-close><i class="ph-bold ph-x" aria-hidden="true"></i></button>
         </div>
@@ -800,7 +823,7 @@
             <li><a class="social__link" href="https://pe.linkedin.com/company/eselatam" target="_blank" rel="noopener" aria-label="LinkedIn"><span class="brand-icon brand-icon--linkedin" aria-hidden="true"></span></a></li>
             <li><a class="social__link" href="https://www.instagram.com/eselatam/" target="_blank" rel="noopener" aria-label="Instagram"><span class="brand-icon brand-icon--instagram" aria-hidden="true"></span></a></li>
             <li><a class="social__link" href="https://www.facebook.com/EseLatamSouth/" target="_blank" rel="noopener" aria-label="Facebook"><span class="brand-icon brand-icon--facebook" aria-hidden="true"></span></a></li>
-            <li><a class="social__link" href="https://www.youtube.com/channel/UCJ-8ksq3lHjMdsIX2vuyEJA" target="_blank" rel="noopener" aria-label="YouTube"><span class="brand-icon brand-icon--youtube" aria-hidden="true"></span></a></li>
+            <li><a class="social__link" href="https://www.youtube.com/channel/UCJ-8ksq3lHjMdsIX2vuyEJA" target="_blank" rel="noopener" aria-label="YouTube"><span class="brand-icon brand-icon--youtube" aria-hidden="true"></span></a></li><li><a class="social__link" href="https://www.tiktok.com/@eselatam" target="_blank" rel="noopener" aria-label="TikTok"><span class="brand-icon brand-icon--tiktok" aria-hidden="true"></span></a></li>
           </ul>
         </div>
       </div>

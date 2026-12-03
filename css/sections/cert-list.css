@@ -8,7 +8,7 @@
 
 /* Marco suave con tarjetas blancas */
 .s-certlist__frame { margin-top: clamp(var(--space-xl), 1rem + 2.5vw, var(--space-3xl)); padding: var(--space-xs); border-radius: var(--radius-24, 1.5rem); background: var(--color-navy-50); }
-.s-certlist__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.s-certlist__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
 .cert-card-item { min-width: 0; }
 .cert-card-item[hidden] { display: none; }
 .cert-card-item.is-entering { animation: certlist-in 0.45s var(--ease-out) both; }
@@ -44,7 +44,15 @@
 .cert-card__logo img { width: auto; height: var(--logo-h); max-width: 70%; object-fit: contain; }
 .cert-card__logo .placeholder { width: clamp(8rem, 6rem + 4vw, 10.5rem); height: var(--logo-h); border-radius: var(--radius-12); }
 
-@media (max-width: 79.99em) { .s-certlist__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Nota de alcance (p. ej. Ergonomía IGR): texto simple bajo el sello, sin alterar la alineación de la fila */
+.cert-card { position: relative; }
+.cert-card__note { position: absolute; left: 0; right: 0; bottom: clamp(var(--space-sm), 0.5rem + 0.6vw, var(--space-md)); display: flex; justify-content: center; align-items: flex-start; gap: 0.375rem; padding-inline: clamp(var(--space-ml), 1rem + 0.6vw, var(--space-xl)); font-size: var(--fs-caption, 0.75rem); line-height: 1.4; color: var(--color-text-muted); text-align: center; text-wrap: balance; }
+.cert-card__note i { flex: none; margin-top: 0.15em; }
+.cert-card__logo-img--wide { border-radius: var(--radius-4); box-shadow: 0 0 0 1px var(--color-grey-100); }
+/* Popup: nota destacada */
+.cert-modal__note { display: flex; align-items: flex-start; gap: var(--space-2xs); justify-self: start; margin-top: var(--space-3xs); padding: var(--space-2xs) var(--space-xs); border-radius: var(--radius-8); background: var(--color-blue-100); font-size: var(--fs-xs); font-weight: var(--fw-medium); line-height: 1.4; color: var(--color-navy-500); text-wrap: pretty; }
+.cert-modal__note i { flex: none; margin-top: 0.1em; color: var(--color-navy-400); }
+.cert-modal__note[hidden] { display: none; }
 @media (max-width: 63.99em) {
   .s-certlist__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .s-certlist__tabs { display: none; }
@@ -56,6 +64,8 @@
   .cert-card { min-height: 0; }
   .cert-card__logo { --logo-h: 6.5rem; justify-items: start; }
   .cert-card__logo img { max-width: 60%; }
+  .cert-card:has(.cert-card__note) { padding-bottom: calc(var(--space-xl) + 1.5rem); }
+  .cert-card__note { justify-content: flex-start; text-align: left; }
   .s-certlist__more { display: flex; justify-content: center; gap: var(--space-xs); width: 100%; margin-top: var(--space-xl); }
   .s-certlist__more[aria-expanded="true"] i { rotate: 180deg; }
   .s-certlist.is-all-shown .s-certlist__more { display: none; }

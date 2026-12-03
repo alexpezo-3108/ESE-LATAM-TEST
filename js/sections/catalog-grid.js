@@ -185,6 +185,8 @@
   const readUrl = () => {
     const s = new URLSearchParams(location.search);
     Object.entries(PARAM).forEach(([k, name]) => { const v = s.get(name); state[k] = k === 'page' ? (parseInt(v, 10) || 1) : k === 'sort' ? (v || 'dest') : (v || ''); });
+    // Categorías anteriores → actuales (enlaces viejos)
+    const la = (window.PRODUCT_LINE_ALIASES || {})[state.line]; if (la) { state.line = la; }
   };
   const syncControls = () => {
     $$('[data-pfilter]').forEach((el) => { if (el.value !== state.q) el.value = state.q; });

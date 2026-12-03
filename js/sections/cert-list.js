@@ -39,7 +39,7 @@
   render(false);
 })();
 
-/* Popup de detalle: navegación anterior / siguiente entre las 8 certificaciones */
+/* Popup de detalle: navegación anterior / siguiente entre las certificaciones */
 (() => {
   const dlg = document.querySelector('[data-cert-modal]');
   if (!dlg || !dlg.showModal) return;
@@ -51,6 +51,7 @@
     tag: c.querySelector('.cert-card__tag').textContent.trim(),
     desc: c.querySelector('.cert-card__desc').textContent.trim(),
     logo: c.querySelector('.cert-card__logo').innerHTML,
+    note: c.querySelector('.cert-card__note')?.textContent.trim() || '',
     body: c.querySelector('.cert-card__detail')?.innerHTML || '<p>Contenido pendiente.</p>',
   }));
   let i = 0, opener = null;
@@ -60,6 +61,8 @@
     $('[data-cm-tag]').textContent = d.tag;
     $('[data-cm-name]').textContent = d.name;
     $('[data-cm-desc]').textContent = d.desc;
+    const note = $('[data-cm-note]');
+    if (note) { note.hidden = !d.note; note.querySelector('span').textContent = d.note; }
     body.innerHTML = d.body;
     $('[data-cm-prev-name]').textContent = data[(i - 1 + n) % n].name;
     $('[data-cm-next-name]').textContent = data[(i + 1) % n].name;
@@ -81,4 +84,12 @@
   $('[data-cm-next]').addEventListener('click', () => go(1));
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
   dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+  // Enlace directo: certificaciones.html?cert=ergonomia-igr abre ese popup
+  const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const want = new URLSearchParams(location.search).get('cert');
+  const k = want ? data.findIndex((d) => slug(d.name) === want) : -1;
+  if (k >= 0) {
+    const openIt = () => { i = k; opener = cards[k]; fill(); dlg.showModal(); window.lenis && window.lenis.stop(); };
+    if (document.readyState === 'complete') setTimeout(openIt, 400); else addEventListener('load', () => setTimeout(openIt, 400), { once: true });
+  }
 })();

@@ -127,5 +127,31 @@
   scrim.addEventListener('click', () => openSheet(false));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && sheet.classList.contains('is-open')) openSheet(false); });
 
+  // Filtro de categoría desde la URL (?categoria=…), p. ej. desde el submenú Blog del navbar
+  const params = new URLSearchParams(location.search);
+  const urlCat = params.get('categoria');
+  if (urlCat && CATS.includes(urlCat)) { state.cat = urlCat; sync(); }
+  // Mantiene la URL compartible al cambiar de categoría
+  const _set = set;
+  const writeUrl = () => {
+    const u = new URL(location.href);
+    state.cat ? u.searchParams.set('categoria', state.cat) : u.searchParams.delete('categoria');
+    history.replaceState(history.state, '', u);
+  };
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-filter="cat"]')) writeUrl(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-clear="cat"], [data-reset]')) setTimeout(writeUrl); });
+
   render(false);
+
+  // Con #articulos, entra directo a los filtros sin pasar por el hero
+  if (location.hash === '#articulos') {
+    const jump = () => {
+      const hd = document.querySelector('.site-header');
+      const y = Math.max(0, root.getBoundingClientRect().top + (window.lenis ? window.lenis.scroll : window.scrollY) - ((hd ? hd.offsetHeight : 80) + 24));
+      if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true });
+      window.scrollTo(0, y);
+    };
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    jump(); requestAnimationFrame(jump); window.addEventListener('load', () => setTimeout(jump, 50), { once: true });
+  }
 })();

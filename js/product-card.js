@@ -46,7 +46,7 @@
   <div class="product-card__media"><span class="product-card__sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><div class="product-card__img">${media}</div></div>
   <div class="product-card__body">
     <div class="product-card__head">
-      <p class="product-card__cat">${esc(p.destacado || p.line)}</p>
+      <p class="product-card__cat">${p.nuevo ? '<span class="badge-new">Nuevo ·</span> ' : ''}${esc(p.destacado || p.line)}</p>
       <h3 class="product-card__title" aria-label="${esc(p.name)}">${p.titulo1 && p.titulo2 ? `<span class="product-card__type">${esc(p.titulo1)}</span><span class="product-card__model">${esc(p.titulo2)}</span>` : esc(p.name)}</h3>
       ${sw}
     </div>

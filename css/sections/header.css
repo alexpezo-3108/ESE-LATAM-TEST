@@ -228,7 +228,7 @@
   transform: translateX(var(--space-3xs));
 }
 .nav__sublink--all,
-.nav__sublink--all:hover { color: var(--color-blue-500); }
+.nav__sublink--all:hover { color: var(--color-navy-300); }
 
 /* Submenú con descripción (--rich), centrado en el ítem; --mega = 2 columnas */
 .nav__sublink-title { display: block; }
@@ -661,7 +661,7 @@ a.chip { text-decoration: none; }
   .nav { display: flex; flex-direction: column; }
   .nav__footer { flex: 1 0 auto; grid-template-rows: auto minmax(var(--space-xl), 1fr) auto auto; margin-top: var(--space-xl); }
   .nav__footer > .btn { grid-row: 3; }
-  .nav__footer > .social { grid-row: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; margin-top: var(--space-xs); }
+  .nav__footer > .social { grid-row: 4; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); justify-items: center; margin-top: var(--space-xs); }
 }
 
 /* Buscar a la altura de Contacto; Contacto con un poco más de aire */
@@ -792,7 +792,9 @@ a.chip { text-decoration: none; }
   .site-header__inner::before, .is-pill:not(.is-nav-open) .site-header__inner::before { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 
-/* Productos: «Ver todos» primero, separado de las categorías (espejo del cierre de Sectores) */
+/* Cierre con dos enlaces (Productos: ver todos + catálogos) */
+.nav__sub-footer--split { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: var(--space-md); }
+/* (legado) «Ver todos» arriba — ya no se usa en el HTML */
 .nav__sub-head { grid-column: 1 / -1; margin-bottom: var(--space-3xs); padding-bottom: var(--space-3xs); border-bottom: 1px solid var(--color-grey-100); }
 .nav__sub-head .nav__sublink { flex-direction: row; align-items: center; gap: 0.375rem; font-size: var(--fs-sm); font-weight: var(--fw-medium); }
 .nav__sub-head .nav__sublink:hover { background: none; }
@@ -800,8 +802,8 @@ a.chip { text-decoration: none; }
 .nav__sub-head .nav__sublink:hover i { transform: translateX(3px); }
 /* Mismo color que las demás opciones del submenú en cada breakpoint */
 .nav__sublink--quiet, .nav__sublink--quiet:hover,
-.nav__sub-head .nav__sublink--all, .nav__sub-head .nav__sublink--all:hover { color: inherit; }
+.nav__sub-head .nav__sublink--all, .nav__sub-head .nav__sublink--all:hover { color: var(--color-navy-300); }
 @media (min-width: 64em) {
   .nav__sublink--quiet, .nav__sublink--quiet:hover,
-  .nav__sub-head .nav__sublink--all, .nav__sub-head .nav__sublink--all:hover { color: var(--color-navy-500); }
+  .nav__sub-head .nav__sublink--all, .nav__sub-head .nav__sublink--all:hover { color: var(--color-navy-300); }
 }

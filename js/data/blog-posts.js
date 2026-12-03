@@ -497,7 +497,7 @@ window.BLOG_POSTS = [
   "stats": [
    [
     "+2.500",
-    "Contenedores Split Lid"
+    "Contenedores 1.100L Tapa Split"
    ],
    [
     "700",
@@ -507,7 +507,7 @@ window.BLOG_POSTS = [
   "metrics": [
    [
     "+2.500",
-    "Contenedores Split Lid"
+    "Contenedores 1.100L Tapa Split"
    ],
    [
     "700",
@@ -521,7 +521,7 @@ window.BLOG_POSTS = [
   "href": "articulo.html?p=proyecto-ibarra",
   "desc": "Rentelkoi, uno de nuestros representantes en Ecuador, ha realizado varios proyectos de contenerización en el municipio de San Miguel de Ibarra desde el 2015.",
   "videos": [],
-  "content": "Rentelkoi, uno de nuestros representantes en Ecuador, ha realizado varios proyectos de contenerización en el municipio de San Miguel de Ibarra desde el 2015.\n\nEn 2023 se ejecutaron ventas significativas. Estos son algunos de esos proyectos:\n\nA inicios de 2023 se adjudicaron más de 2.500 contenedores de 1.100 L Split Lid en la ciudad de Ibarra, a los que luego se sumaron 700 contenedores adicionales.\n\nEn el mes de Abril, Rentelkoi fue parte del plan piloto de reciclaje ‘La victoria verde’, donde se adjudicó más de 130 contenedores de 1100 lt Split lid, que se destinaron a 2 tipos de residuos: los azules para residuos inorgánicos y los verdes para residuos orgánicos.",
+  "content": "Rentelkoi, uno de nuestros representantes en Ecuador, ha realizado varios proyectos de contenerización en el municipio de San Miguel de Ibarra desde el 2015.\n\nEn 2023 se ejecutaron ventas significativas. Estos son algunos de esos proyectos:\n\nA inicios de 2023 se adjudicaron más de 2.500 contenedores de 1.100L Tapa Split en la ciudad de Ibarra, a los que luego se sumaron 700 contenedores adicionales.\n\nEn el mes de Abril, Rentelkoi fue parte del plan piloto de reciclaje ‘La victoria verde’, donde se adjudicó más de 130 contenedores de 1100 lt Split lid, que se destinaron a 2 tipos de residuos: los azules para residuos inorgánicos y los verdes para residuos orgánicos.",
   "lead": "Rentelkoi, uno de nuestros representantes en Ecuador, ha realizado varios proyectos de contenerización en el municipio de San Miguel de Ibarra desde el 2015.",
   "img": "assets/img/blog/proyecto-ibarra/portada-800.webp",
   "cover": {

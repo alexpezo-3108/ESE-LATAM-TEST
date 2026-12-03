@@ -3,7 +3,10 @@
 (() => {
   const root = document.querySelector('[data-pd]'), P = window.PRODUCTS;
   if (!root || !P) return;
-  const id = new URLSearchParams(location.search).get('id') || 'cl';
+  let id = new URLSearchParams(location.search).get('id') || 'cl';
+  // Redirección de URLs anteriores (ids renombrados)
+  const alias = (window.PRODUCT_ID_ALIASES || {})[id];
+  if (alias) { id = alias; const u = new URL(location.href); u.searchParams.set('id', id); history.replaceState(history.state, '', u); }
   const p = P.find((x) => x.id === id) || P[0];
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const $ = (s, el = document) => el.querySelector(s);
@@ -41,6 +44,25 @@
   if (crumb) crumb.textContent = p.name;
   const lead = $('.pd-lead', root);
   if (lead) lead.textContent = p.desc || '';
+
+  // Etiqueta «Nuevo» (campo nuevo) sobre el área de la imagen del producto
+  const stage = $('.pd-stage', root);
+  if (p.nuevo && stage && !$('.pd-new', stage)) {
+    stage.insertAdjacentHTML('beforeend', '<span class="pd-new">Nuevo</span>');
+    // Desktop: alineada con la primera línea del título (capa absoluta, no mueve nada)
+    const tag = $('.pd-new', stage), l1 = $('#pd-title .pd-title__l1') || $('#pd-title');
+    const place = () => {
+      if (innerWidth < 1024 || !l1) { tag.style.top = ''; return; }
+      const r = l1.getClientRects()[0] || l1.getBoundingClientRect();
+      const y = r.top + r.height / 2 - stage.getBoundingClientRect().top - tag.offsetHeight / 2;
+      tag.style.top = Math.max(0, Math.round(y)) + 'px';
+    };
+    place(); document.fonts?.ready.then(place); addEventListener('load', place); addEventListener('resize', place);
+  }
+  if ((p.certExtra || []).includes('igr')) {
+    const list = $('.pd-certs__list', root);
+    if (list && !$('#tip-pd-igr', list)) list.insertAdjacentHTML('afterbegin', '<li class="pd-cert" tabindex="0" aria-describedby="tip-pd-igr"><img src="assets/img/certificaciones/igr-ergonomia.png" alt="IGR Producto Ergonómico" loading="eager" decoding="async"><span class="tooltip" role="tooltip" id="tip-pd-igr"><strong>Ergonomía IGR</strong><span>Producto ergonómico certificado</span></span></li>');
+  }
 
   // Capacidades
   const capsBox = $('.pd-caps', root);
@@ -254,8 +276,8 @@
   const p = (window.PRODUCTS || []).find((x) => x.id === id);
   const btn = document.querySelector('[data-pd] [data-pd-pdf]');
   if (!p || !btn) return;
-  const CAT = { 'Contenedores 2 ruedas': 'cat-2-ruedas', 'Contenedores 3 ruedas': 'cat-3-ruedas', 'Contenedores 4 ruedas': 'cat-4-ruedas', 'Papeleras': 'cat-papeleras', 'Soterrados': 'cat-semi-soterrados', 'Contenedores biológicos': 'cat-biologicos', 'Contenedores domésticos': 'cat-domesticos' };
-  const anchor = /split/.test(p.id) ? 'cat-4-ruedas-spl' : (CAT[p.line] || 'cat-general');
+  const CAT = { 'Contenedores 2 ruedas': 'cat-2-ruedas', 'Contenedores 3 ruedas': 'cat-3-ruedas', 'Contenedores 4 ruedas': 'cat-4-ruedas', 'Papeleras': 'cat-papeleras', 'Soterrados': 'cat-semi-soterrados', 'Residuos en Interiores': 'cat-domesticos', 'Compostaje doméstico': 'cat-domesticos' };
+  const anchor = /split/.test(p.id) ? 'cat-4-ruedas-spl' : p.id === 'cl-bio' ? 'cat-biologicos' : (CAT[p.line] || 'cat-general');
   const box = document.createElement('ul'); box.className = 'pd-docs'; box.setAttribute('role', 'list');
   const PDF = {"cat-2-ruedas":"catalogo-contenedores-2-ruedas.pdf","cat-3-ruedas":"catalogo-contenedores-3-ruedas.pdf","cat-4-ruedas":"catalogo-contenedores-4-ruedas-tapa-plana.pdf","cat-4-ruedas-spl":"catalogo-contenedores-4-ruedas-1100l-split-lid.pdf","cat-biologicos":"catalogo-contenedores-biologicos-2-ruedas.pdf","cat-domesticos":"catalogo-contenedores-domesticos.pdf","cat-papeleras":"catalogo-papeleras.pdf","cat-semi-soterrados":"catalogo-semi-soterrados.pdf","cat-general":"catalogo-productos-ese-2024.pdf"};
   box.innerHTML = `<li><a href="assets/catalogos/${PDF[anchor]}" download><i class="ph ph-download-simple" aria-hidden="true"></i>Descargar catálogo (PDF)</a></li>` +

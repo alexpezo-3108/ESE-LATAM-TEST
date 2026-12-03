@@ -181,3 +181,7 @@
   .s-products .s-products__arrow--next { right: calc(50% - var(--pcard-w) / 2 - 1.375rem); }
 }
 .s-products.is-single .s-products__arrow, .s-products.is-single .s-products__dots { display: none !important; }
+
+
+/* 7 categorías: pestañas más compactas para que entren en una fila desde 1024px */
+.s-products__tabs .tabs__tab { padding-inline: clamp(1rem, 0.2rem + 1.25vw, 1.75rem); }
