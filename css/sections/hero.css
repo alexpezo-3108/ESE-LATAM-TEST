@@ -102,6 +102,8 @@
 
 /* Cascada: brillo de agua que baja + bruma en la base (en coordenadas de la isla) */
 .hl--island .hl__loop { position: relative; }
+/* La imagen de la isla termina en un corte recto: se funde hacia abajo para que el borde nunca se vea */
+.hl--island .hl__loop > img { -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); mask-image: linear-gradient(to bottom, #000 80%, transparent 99%); }
 .s-hero__falls { position: absolute; left: 4%; top: 67%; width: 12.6%; height: 31%; overflow: hidden; opacity: 0.85; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 45%, transparent 100%); }
 .s-hero__falls::before, .s-hero__falls::after { content: ""; position: absolute; inset: 0; }
 .s-hero__falls::before { background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0) 0 10px, rgb(255 255 255 / 0.95) 18px, rgb(255 255 255 / 0) 28px, rgb(255 255 255 / 0) 40px); -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 3px, rgb(0 0 0 / 0.35) 5px, #000 8px); mask-image: repeating-linear-gradient(90deg, #000 0 3px, rgb(0 0 0 / 0.35) 5px, #000 8px); }

@@ -175,7 +175,7 @@
     };
 
     /* Pestaña «Contenedores ▾»: Todos / 2 / 3 / 4 ruedas */
-    const SUB = { contenedores: 'Contenedores', '2-ruedas': 'Contenedores · 2 ruedas', '3-ruedas': 'Contenedores · 3 ruedas', '4-ruedas': 'Contenedores · 4 ruedas' };
+    const SUB = { contenedores: 'Contenedores', '2-ruedas': '2 ruedas', '3-ruedas': '3 ruedas', '4-ruedas': '4 ruedas' };
     const ddBtn = root.querySelector('[data-products-dd]');
     const ddLabel = root.querySelector('[data-products-dd-label]');
     const ddMenu = root.querySelector('[data-products-dd-menu]');
@@ -194,7 +194,7 @@
     ddBtn?.addEventListener('click', (e) => {
       const wasOn = ddBtn.getAttribute('aria-selected') === 'true' && SUB[category];
       if (wasOn && e.isTrusted) { e.stopImmediatePropagation(); ddOpen(!ddMenu.classList.contains('is-open')); return; }
-      setTimeout(() => ddOpen(true), 0);
+      // Viniendo de otra pestaña: muestra todos los contenedores, sin abrir el dropdown
     }, true);
     ddMenu?.addEventListener('click', (e) => { const b = e.target.closest('[data-value]'); if (!b) return; ddOpen(false); setCategory(b.dataset.value); ddBtn.focus(); });
     document.addEventListener('click', (e) => { if (ddMenu?.classList.contains('is-open') && !ddMenu.contains(e.target) && !ddBtn.contains(e.target)) ddOpen(false); });
