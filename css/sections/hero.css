@@ -92,7 +92,7 @@
 .hl--skyline { left: calc(50% - 44 * var(--hvw)); width: calc(48 * var(--hvw)); top: calc(54svh - 6.62 * var(--hvw)); opacity: 0.72;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 96%); mask-image: linear-gradient(to bottom, #000 55%, transparent 96%); }
 .hl--skyline img { filter: none; }
-.hl--island { left: calc(50% - 20.2 * var(--hvw)); width: calc(81 * var(--hvw)); top: calc(72.5svh - 45.8 * var(--hvw)); }
+.hl--island { left: auto; right: -1vw; width: 75vw; top: max(calc(100% - 1.4vw - 42.97vw), 8%); }
 .hl--clouds-a { left: -15%; width: 130%; top: calc(72.5svh + 3.8 * var(--hvw)); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%); mask-image: linear-gradient(to bottom, transparent 0%, #000 45%); }
 .hl--clouds-b { right: -18%; width: 90%; top: calc(72.5svh + 8.5 * var(--hvw)); }
 .hl--light-a { left: -12%; width: 62%; top: 44%; opacity: 0.9; }
@@ -102,11 +102,11 @@
 
 /* Cascada: brillo de agua que baja + bruma en la base (en coordenadas de la isla) */
 .hl--island .hl__loop { position: relative; }
-.s-hero__falls { position: absolute; left: 3.6%; top: 54%; width: 10.4%; height: 29%; overflow: hidden; opacity: 0.85; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 45%, transparent 100%); }
+.s-hero__falls { position: absolute; left: 4%; top: 67%; width: 12.6%; height: 31%; overflow: hidden; opacity: 0.85; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 45%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 45%, #000 45%, transparent 100%); }
 .s-hero__falls::before, .s-hero__falls::after { content: ""; position: absolute; inset: 0; }
 .s-hero__falls::before { background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0) 0 10px, rgb(255 255 255 / 0.95) 18px, rgb(255 255 255 / 0) 28px, rgb(255 255 255 / 0) 40px); -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 3px, rgb(0 0 0 / 0.35) 5px, #000 8px); mask-image: repeating-linear-gradient(90deg, #000 0 3px, rgb(0 0 0 / 0.35) 5px, #000 8px); }
 .s-hero__falls::after { background: repeating-linear-gradient(to bottom, rgb(220 240 255 / 0) 0 22px, rgb(235 247 255 / 0.7) 34px, rgb(220 240 255 / 0) 48px, rgb(220 240 255 / 0) 70px); }
-.s-hero__mist { position: absolute; left: -2%; top: 75%; width: 22%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0)); opacity: 0.75; }
+.s-hero__mist { position: absolute; left: 0; top: 88%; width: 24%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0)); opacity: 0.75; }
 
 /* Aves: 3 grupos con trayectoria y ritmo propios */
 
@@ -155,7 +155,7 @@
 
 /* ---------- Mobile: sin parallax de mouse, loops simples (nubes, isla, aves) ---------- */
 @media (max-width: 63.99em) {
-  .hl--island { left: auto; right: -7vw; top: auto; bottom: -2svh; width: min(121vw, 84svh); }
+  .hl--island { left: auto; right: -5vw; top: auto; bottom: 7%; width: min(164vw, 76svh); }
   /* Ancho limitado por el alto: la parte visible de las nubes nunca sube del ~58 % del hero (debajo del CTA) */
   .hl--skyline { left: -10%; width: 120%; top: auto; bottom: calc(0.246 * max(110vw, min(220vw, 1.36 * 100svh * 3.53 / 2.2)) - 0.04 * 120vw); }
   .hl--clouds-back { left: 50%; translate: -50% 0; width: max(110%, min(220%, 1.36 * 100svh * 3.53 / 2.2)); bottom: 0; }
@@ -257,17 +257,16 @@
 /* Celulares bajos (≤700 px de alto, p. ej. iPhone SE): isla más chica y centrada bajo el botón,
    texto más arriba, tarjeta 100 % y hojas más chicas */
 @media (max-width: 47.99em) and (max-height: 43.75em) {
-  .hl--island { right: auto; left: calc(50% - min(38vw, 9rem)); width: min(76vw, 18rem); bottom: -2.5svh; }
   .s-hero--scene .s-hero__inner { padding-top: calc(var(--header-h) + 0.75rem); gap: var(--space-md); }
   .s-hero--scene .s-hero__stat { scale: 0.66; }
-  .hl--island { left: calc(50% - min(47vw, 11rem)); width: min(94vw, 22rem); bottom: -5svh; }
+  .hl--island { bottom: 3%; width: min(164vw, 70svh); }
   .hl--leaf-bl { width: 26vw; bottom: -6%; }
   .hl--leaf-tr { width: 30vw; top: -6%; }
 }
 
 /* Celulares de alto intermedio (700–800 px, p. ej. Android 411×776): isla centrada bajo el botón */
 @media (max-width: 47.99em) and (min-height: 43.76em) and (max-height: 50em) {
-  .hl--island { right: auto; left: calc(50% - min(54vw, 14rem)); width: min(108vw, 28rem); bottom: -7svh; }
+  .hl--island { bottom: 5%; width: min(164vw, 74svh); }
 }
 
 /* Mobile: tarjeta 100 % más chica y más abajo; descripción un poco más compacta → más espacio para la isla */
@@ -278,3 +277,8 @@
 
 /* Mobile: skyline más tenue y corrido a la izquierda */
 @media (max-width: 47.99em) { .hl--skyline { left: -28%; opacity: 0.42; } }
+
+/* Laptops chicos / tablet horizontal (1024–1279 px): tarjeta 100 % algo más chica para no pisar las ruedas del contenedor */
+@media (min-width: 64em) and (max-width: 79.99em) {
+  .s-hero--scene .s-hero__stat { scale: 0.85; transform-origin: right bottom; }
+}

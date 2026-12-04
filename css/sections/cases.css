@@ -31,6 +31,8 @@
 .case__link::before, .case__link::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .case__link::before { background: linear-gradient(180deg, rgb(13 22 45 / 0.35) 0%, transparent 25%, transparent 50%, rgb(13 22 45 / 0.8) 100%); }
 .case__link::after { background: rgb(8 14 32 / 0.72); opacity: 0; transition: opacity 0.5s var(--ease-out); }
+/* Mobile: un poco más oscuro abajo para asegurar contraste del texto */
+@media (max-width: 47.99em) { .case__link::before { background: linear-gradient(180deg, rgb(13 22 45 / 0.35) 0%, transparent 25%, transparent 42%, rgb(13 22 45 / 0.9) 100%); } }
 .case__tag {
   align-self: flex-start;
   padding: 0.3rem 0.75rem;

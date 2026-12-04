@@ -137,7 +137,7 @@
       const k = Math.min(1, (now - expAt) / EXP), e = ease(k);
       expand = e; gap = 0; rad = 0; outer = 8 * (1 - e);   // las esquinas se cuadran recién al posarse
       if (k >= 0.86 && !window.__preDone) { window.__preDone = true; dispatchEvent(new Event('preloader:done')); }  // el texto entra en la desaceleración final
-      if (k >= 1) { finish(false); return; }
+      if (k >= 1) { expand = 1; outer = 0; draw(now); finish(false); return; }   // último frame exacto = hero real
     }
     if (!reduce) draw(now);
     requestAnimationFrame(frame);
