@@ -103,6 +103,7 @@
 
     /* ---- Composición para categorías con pocos productos (≤ COMPACT_MAX): bloque editorial + tarjetas ---- */
     const COMPACT_MAX = 3;
+    const SUB_TAB = (c) => (['contenedores', '2-ruedas', '3-ruedas', '4-ruedas'].includes(c) ? 'contenedores' : c);
     const stage = root.querySelector('.s-products__stage');
     const dotsWrap = root.querySelector('[data-products-dots]');
     let fillMap = null; try { fillMap = JSON.parse(track.dataset.pcFill || 'null'); } catch (e) {}
@@ -148,7 +149,7 @@
           compact.animate?.([{ transform: 'translateY(3rem)' }, { transform: 'none' }], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
         }
         if (select) select.value = cat;
-        tabs?.tabsSelect?.(cat);
+        tabs?.tabsSelect?.(SUB_TAB(cat)); syncDd?.(cat);
         return;
       }
       if (compact) compact.hidden = true;
@@ -163,7 +164,7 @@
       layout();
       track.scrollLeft = 0;
       if (select) select.value = cat;
-      tabs?.tabsSelect?.(cat);
+      tabs?.tabsSelect?.(SUB_TAB(cat)); syncDd?.(cat);
       requestAnimationFrame(() => root.classList.add('is-ready'));
       if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         track.animate?.(
@@ -173,7 +174,33 @@
       }
     };
 
-    root.addEventListener('tabs:change', (e) => setCategory(e.detail.value));
+    /* Pestaña «Contenedores ▾»: Todos / 2 / 3 / 4 ruedas */
+    const SUB = { contenedores: 'Contenedores', '2-ruedas': 'Contenedores · 2 ruedas', '3-ruedas': 'Contenedores · 3 ruedas', '4-ruedas': 'Contenedores · 4 ruedas' };
+    const ddBtn = root.querySelector('[data-products-dd]');
+    const ddLabel = root.querySelector('[data-products-dd-label]');
+    const ddMenu = root.querySelector('[data-products-dd-menu]');
+    const ddOpen = (on) => {
+      if (!ddMenu || !ddBtn) return;
+      if (on && (!desktop.matches || !ddMenu.offsetParent)) return;
+      if (on) ddMenu.style.setProperty('--dd-x', (ddBtn.getBoundingClientRect().left - ddMenu.offsetParent.getBoundingClientRect().left) + 'px');
+      ddMenu.classList.toggle('is-open', on); ddBtn.setAttribute('aria-expanded', String(on));
+    };
+    const syncDd = (cat) => {
+      if (!ddLabel) return;
+      ddLabel.textContent = SUB[cat] || 'Contenedores';
+      ddMenu?.querySelectorAll('[data-value]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.value === cat)));
+      requestAnimationFrame(() => { const ind = tabs?.querySelector('.tabs__indicator'); if (ind) tabs.dispatchEvent(new Event('resize')); });
+    };
+    ddBtn?.addEventListener('click', (e) => {
+      const wasOn = ddBtn.getAttribute('aria-selected') === 'true' && SUB[category];
+      if (wasOn && e.isTrusted) { e.stopImmediatePropagation(); ddOpen(!ddMenu.classList.contains('is-open')); return; }
+      setTimeout(() => ddOpen(true), 0);
+    }, true);
+    ddMenu?.addEventListener('click', (e) => { const b = e.target.closest('[data-value]'); if (!b) return; ddOpen(false); setCategory(b.dataset.value); ddBtn.focus(); });
+    document.addEventListener('click', (e) => { if (ddMenu?.classList.contains('is-open') && !ddMenu.contains(e.target) && !ddBtn.contains(e.target)) ddOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ddMenu?.classList.contains('is-open')) { ddOpen(false); ddBtn.focus(); } });
+
+    root.addEventListener('tabs:change', (e) => { if (e.detail.value !== 'contenedores' || !SUB[category]) setCategory(e.detail.value); });
     select?.addEventListener('change', () => setCategory(select.value));
     root.querySelector('[data-products-prev]')?.addEventListener('click', () => step(-1));
     root.querySelector('[data-products-next]')?.addEventListener('click', () => step(1));

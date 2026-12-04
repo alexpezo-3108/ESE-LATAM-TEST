@@ -185,3 +185,21 @@
 
 /* 7 categorías: pestañas más compactas para que entren en una fila desde 1024px */
 .s-products__tabs .tabs__tab { padding-inline: clamp(1rem, 0.2rem + 1.25vw, 1.75rem); }
+
+/* Pestaña «Contenedores ▾»: agrupa 2, 3 y 4 ruedas (mismo panel que los dropdowns del navbar) */
+.s-products__controls { position: relative; }
+.s-products__tab-dd { display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.s-products__tab-dd .ph-caret-down { font-size: 0.75em; transition: transform var(--dur-fast) var(--ease-out); }
+.s-products__tab-dd[aria-expanded="true"] .ph-caret-down { transform: rotate(180deg); }
+.s-products__dd {
+  position: absolute; z-index: 20; top: 100%; left: var(--dd-x, 0);
+  min-width: 14rem; margin: var(--space-xs) 0 0; padding: var(--space-xs); list-style: none;
+  border-radius: var(--radius-12); background: var(--color-bg); box-shadow: var(--shadow-card-elevated, 0 10px 28px rgb(0 0 0 / .18));
+  visibility: hidden; clip-path: inset(0 0 100% 0 round var(--radius-12));
+  transition: clip-path var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fast);
+}
+.s-products__dd.is-open { visibility: visible; clip-path: inset(0 0 0 0 round var(--radius-12)); transition: clip-path var(--dur-fast) var(--ease-out), visibility 0s linear 0s; }
+.s-products__dd .nav__sublink { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
+.s-products__dd .nav__sublink:hover { background: var(--color-navy-50); }
+.s-products__dd .nav__sublink[aria-checked="true"] { color: var(--color-navy-500); font-weight: var(--fw-semibold, 600); }
+@media (max-width: 63.99em) { .s-products__dd { display: none; } }

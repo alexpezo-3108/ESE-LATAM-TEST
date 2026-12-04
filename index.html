@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/sections/header.css?v=mx7qo573">
   <link rel="stylesheet" href="css/sections/hero.css?v=mx85xkh4">
   <link rel="stylesheet" href="css/sections/sectors.css?v=mx3g8b7h">
-  <link rel="stylesheet" href="css/sections/products.css?v=mx7tkn8l">
+  <link rel="stylesheet" href="css/sections/products.css?v=mxdd01">
   <link rel="stylesheet" href="css/sections/about.css?v=mx3g8b7h">
   <link rel="stylesheet" href="css/sections/distributors.css?v=mx3kcdun">
   <link rel="stylesheet" href="css/sections/smart.css?v=mx3g8b7h">
@@ -43,7 +43,7 @@
   </script>
   <script type="module" src="js/motion.js?v=mx3g8b7h"></script>
   <script src="js/data/colors.js?v=mx3g8b7h" defer></script>
-  <script src="js/data/products.js?v=mx7x3knc" defer></script>
+  <script src="js/data/products.js?v=mxdd01" defer></script>
   <script src="js/card-swatches.js?v=mx3g8b7h" defer></script>
   <script src="js/product-card.js?v=mx7tt6kr" defer></script>
   <script src="js/preloader.js?v=mx3g8b7h" defer></script>
@@ -54,7 +54,7 @@
   <script src="js/sections/hero.js?v=mx3g8b7h" defer></script>
   <script src="js/sections/about.js?v=mx3g8b7h" defer></script>
   <script src="js/sections/sectors.js?v=mx3g8b7h" defer></script>
-  <script src="js/sections/products.js?v=mx7tkn8l" defer></script>
+  <script src="js/sections/products.js?v=mxdd02" defer></script>
   <script src="js/particles.js?v=mx3g8b7h" defer></script>
   <script src="js/vendor/globe.js?v=mx3jsgb6" defer></script>
   <script src="js/sections/distributors.js?v=mx7q0ouu" defer></script>
@@ -468,20 +468,27 @@
           <div class="s-products__controls">
             <div class="tabs s-products__tabs" role="tablist" aria-label="Categorías de producto" data-tabs data-reveal="mask-x" data-reveal-delay="0.3">
               <span class="tabs__indicator" aria-hidden="true"></span>
-              <button class="tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="products-track" data-value="2-ruedas" title="Contenedores 2 ruedas">2 ruedas</button>
-              <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="products-track" data-value="3-ruedas" tabindex="-1" title="Contenedores 3 ruedas">3 ruedas</button>
-              <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="products-track" data-value="4-ruedas" tabindex="-1" title="Contenedores 4 ruedas">4 ruedas</button>
+              <button class="tabs__tab s-products__tab-dd" type="button" role="tab" aria-selected="true" aria-controls="products-track" data-value="contenedores" aria-haspopup="true" aria-expanded="false" data-products-dd><span data-products-dd-label>Contenedores</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
               <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="products-track" data-value="papeleras" tabindex="-1">Papeleras</button>
               <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="products-track" data-value="soterrados" tabindex="-1">Soterrados</button>
               <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="products-track" data-value="interiores" tabindex="-1" title="Residuos en Interiores">Interiores</button>
               <button class="tabs__tab" type="button" role="tab" aria-selected="false" aria-controls="products-track" data-value="compostaje" tabindex="-1" title="Compostaje doméstico">Compostaje</button>
             </div>
+            <ul class="s-products__dd" role="menu" aria-label="Contenedores por ruedas" data-products-dd-menu>
+              <li role="none"><button class="nav__sublink" type="button" role="menuitemradio" aria-checked="true" data-value="contenedores">Todos los contenedores</button></li>
+              <li role="none"><button class="nav__sublink" type="button" role="menuitemradio" aria-checked="false" data-value="2-ruedas">2 ruedas</button></li>
+              <li role="none"><button class="nav__sublink" type="button" role="menuitemradio" aria-checked="false" data-value="3-ruedas">3 ruedas</button></li>
+              <li role="none"><button class="nav__sublink" type="button" role="menuitemradio" aria-checked="false" data-value="4-ruedas">4 ruedas</button></li>
+            </ul>
             <label class="select s-products__select">
               <span class="select__label">Categoría</span>
               <select class="select__input" data-products-select>
-                <option value="2-ruedas">Contenedores 2 ruedas</option>
-                <option value="3-ruedas">Contenedores 3 ruedas</option>
-                <option value="4-ruedas">Contenedores 4 ruedas</option>
+                <optgroup label="Contenedores">
+                  <option value="contenedores">Todos los contenedores</option>
+                  <option value="2-ruedas">2 ruedas</option>
+                  <option value="3-ruedas">3 ruedas</option>
+                  <option value="4-ruedas">4 ruedas</option>
+                </optgroup>
                 <option value="papeleras">Papeleras</option>
                 <option value="soterrados">Soterrados</option>
                 <option value="interiores">Residuos en Interiores</option>
@@ -499,7 +506,7 @@
 
           <div class="s-products__stage" data-reveal="mask" data-reveal-delay="0.3">
             <button class="icon-btn icon-btn--lg icon-btn--navy icon-btn--prev s-products__arrow s-products__arrow--prev" type="button" aria-label="Producto anterior" aria-controls="products-track" data-products-prev><i class="ph-bold ph-arrow-left" aria-hidden="true"></i></button>
-            <ul data-pc-fill='{"2-ruedas":["cl","sl","cl-bio"],"3-ruedas":["pl"],"4-ruedas":["4r-400","4r-660-770","4r-1100-tapa-plana","4r-1100-tapa-split","4r-1100-ergonomico-tapa-plana","4r-1100-ergonomico-tapa-split"],"papeleras":["open-dinova","dinova-clasica"],"soterrados":["bagio-smart","urban-bin"],"interiores":["olimax","easymax","minimax-filter","batterymax","bioselect-kitchen-basket"],"compostaje":["composter"]}' class="s-products__track" id="products-track" role="list" aria-live="polite" data-products-track></ul>
+            <ul data-pc-fill='{"contenedores":["cl","sl","cl-bio","pl","4r-400","4r-660-770","4r-1100-tapa-plana","4r-1100-tapa-split","4r-1100-ergonomico-tapa-plana","4r-1100-ergonomico-tapa-split"],"2-ruedas":["cl","sl","cl-bio"],"3-ruedas":["pl"],"4-ruedas":["4r-400","4r-660-770","4r-1100-tapa-plana","4r-1100-tapa-split","4r-1100-ergonomico-tapa-plana","4r-1100-ergonomico-tapa-split"],"papeleras":["open-dinova","dinova-clasica"],"soterrados":["bagio-smart","urban-bin"],"interiores":["olimax","easymax","minimax-filter","batterymax","bioselect-kitchen-basket"],"compostaje":["composter"]}' class="s-products__track" id="products-track" role="list" aria-live="polite" data-products-track></ul>
             <button class="icon-btn icon-btn--lg icon-btn--navy s-products__arrow s-products__arrow--next" type="button" aria-label="Producto siguiente" aria-controls="products-track" data-products-next><i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button>
           </div>
 
